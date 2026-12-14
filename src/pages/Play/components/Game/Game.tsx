@@ -125,6 +125,10 @@ export default function Game({ initData }: Props) {
         {
           '--board-tile-size': `${boardTileSize}px`,
           backgroundImage: `url(${bg})`,
+          // الصورة تغطي الشاشة كلها دائماً بلا تكرار وبلا تشويه
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center center',
         } as React.CSSProperties
       }
     >

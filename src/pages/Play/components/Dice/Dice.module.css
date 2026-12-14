@@ -1,4 +1,6 @@
-/* الحاوية بعرض نصف الرقعة إلا ملّيمتراً واحداً، حتى لا يلامس مستطيلُها مستطيلَ اللاعب المجاور */
+/* الحاوية بعرض نصف الرقعة إلا ملّيمتراً واحداً. تُرتَّب العناصر في شبكة:
+   النرد + الاسم في صف، ثم المؤقت الصغير + الصورة في صف، ثم عبارة التحذير.
+   للعلويين (الأحمر والأخضر) يُعكس ترتيب الصفوف، ولليمينيين (الأخضر والأصفر) تُعكس الأعمدة. */
 .dice-container {
   --dice-scale-factor: 2.60;
   --dice-margin: calc(var(--board-tile-size) * 0.25);
@@ -8,9 +10,10 @@
   width: calc(var(--board-tile-size) * 7.5 - 1mm);
   padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(var(--board-tile-size) * 0.25);
+  align-items: start;
 
   & * {
     user-select: none;
@@ -20,81 +23,98 @@
     top: 100%;
     left: 0;
     margin-top: var(--dice-margin);
-  }
-
-  &.red {
-    bottom: 100%;
-    left: 0;
-    margin-bottom: var(--dice-margin);
-    flex-direction: column-reverse;
-  }
-
-  &.green {
-    bottom: 100%;
-    right: 0;
-    margin-bottom: var(--dice-margin);
-    flex-direction: column-reverse;
+    grid-template-areas:
+      'dice name'
+      'clock badge'
+      'warn warn';
   }
 
   &.yellow {
     top: 100%;
     right: 0;
     margin-top: var(--dice-margin);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name dice'
+      'badge clock'
+      'warn warn';
   }
 
-  &.green .row,
-  &.yellow .row {
-    flex-direction: row-reverse;
+  &.red {
+    bottom: 100%;
+    left: 0;
+    margin-bottom: var(--dice-margin);
+    grid-template-areas:
+      'warn warn'
+      'clock badge'
+      'dice name';
+  }
+
+  &.green {
+    bottom: 100%;
+    right: 0;
+    margin-bottom: var(--dice-margin);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'warn warn'
+      'badge clock'
+      'name dice';
   }
 }
 
-/* صف النرد + مستطيل الاسم: الاسم يملأ كل ما بعد مربع النرد */
-.row {
+.dice-cell {
+  grid-area: dice;
+  position: relative;
   display: flex;
-  align-items: center;
-  flex-direction: row;
-  width: 100%;
 }
 
-.player-info {
-  flex: 1 1 0;
+.name-cell {
+  grid-area: name;
+  align-self: center;
   min-width: 0;
-  /* فراغ صغير من جهة النرد فقط، أما الطرف الآخر فيلتصق بحافة الحاوية ليبقى بين المستطيلين ملّيمتر واحد فقط */
-  margin: 0 0 0 calc(var(--board-tile-size) * 0.25);
 }
 
-.green .player-info,
-.yellow .player-info {
-  margin: 0 calc(var(--board-tile-size) * 0.25) 0 0;
+.clock-cell {
+  grid-area: clock;
+  justify-self: center;
 }
 
-/* صف المؤقت الصغير وعبارة التحذير: الطرف الخارجي من الحاوية */
-.status-row {
-  display: flex;
-  justify-content: center;
+.badge-cell {
+  grid-area: badge;
+  justify-self: center;
 }
 
-.status-row:not(:empty) {
-  margin: 0 0 calc(var(--board-tile-size) * 0.3);
+.warn-cell {
+  grid-area: warn;
+  justify-self: center;
+  max-width: 100%;
 }
 
-/* صف الصورة وأيقونة الدردشة: تحت الاسم للسفليين وفوقه للعلويين */
-.badge-row {
-  display: flex;
-  justify-content: center;
-  box-sizing: border-box;
-  /* نحاذي الصورة مع عمود الاسم لا مع الحاوية كلها (بعد مربع النرد) */
-  padding-left: calc(var(--board-tile-size) * 2.85);
+/* الفراغات بين الصفوف (لا تُحسب إن كانت الخلية فارغة) */
+.blue,
+.yellow {
+  & .clock-cell:not(:empty) {
+    margin-top: calc(var(--board-tile-size) * 1.15);
+  }
+  & .badge-cell:not(:empty) {
+    margin-top: calc(var(--board-tile-size) * 0.35);
+  }
+  & .warn-cell:not(:empty) {
+    margin-top: calc(var(--board-tile-size) * 0.2);
+  }
 }
 
-.green .badge-row,
-.yellow .badge-row {
-  padding-left: 0;
-  padding-right: calc(var(--board-tile-size) * 2.85);
-}
-
-.badge-row:not(:empty) {
-  margin: calc(var(--board-tile-size) * 0.45) 0;
+.red,
+.green {
+  & .clock-cell:not(:empty) {
+    margin-bottom: calc(var(--board-tile-size) * 1.15);
+  }
+  & .badge-cell:not(:empty) {
+    margin-bottom: calc(var(--board-tile-size) * 0.35);
+  }
+  & .warn-cell:not(:empty) {
+    margin-bottom: calc(var(--board-tile-size) * 0.2);
+  }
 }
 
 .dice {

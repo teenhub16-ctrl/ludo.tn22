@@ -20,6 +20,7 @@ export type TLobbyRoom = {
   taken: string[];
   count: number;
   inside: boolean;
+  players?: { colour: string; name: string; avatar: string }[];
 };
 
 export type TMyWaiting = { room_id: string; colour: string; seats: number; bet: number; code?: string | null };

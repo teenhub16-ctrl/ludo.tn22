@@ -419,6 +419,10 @@ export default function OnlineGame({ view, offset, bus, onRoll, onMove, chatLog,
             zIndex: 40,
             '--board-tile-size': `${boardTileSize}px`,
             backgroundImage: `url(${bg})`,
+            // الصورة تغطي الشاشة كلها دائماً بلا تكرار وبلا تشويه، مهما كان حجم الهاتف أو كان المتصفح أو التطبيق
+            backgroundSize: 'cover',
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center center',
           } as React.CSSProperties
         }
       >

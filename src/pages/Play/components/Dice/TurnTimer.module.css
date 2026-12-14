@@ -1,16 +1,9 @@
-.timer-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--board-tile-size) * 0.2);
-  max-width: 100%;
-}
-
+/* ألوان المؤقت وعبارة التحذير كما كانت في الإصدار السابق */
 .timer-display {
   box-sizing: border-box;
-  min-width: calc(var(--board-tile-size) * 3.2);
-  padding: calc(var(--board-tile-size) * 0.08) calc(var(--board-tile-size) * 0.5) calc(var(--board-tile-size) * 0.18);
-  background: #111827;
+  min-width: calc(var(--board-tile-size) * 3.1);
+  padding: calc(var(--board-tile-size) * 0.08) calc(var(--board-tile-size) * 0.4) calc(var(--board-tile-size) * 0.18);
+  background: #0e233a;
   border: 2px solid #facc15;
   border-radius: calc(var(--board-tile-size) * 0.35);
   color: #ffffff;
@@ -20,7 +13,7 @@
 
 .timer-text {
   display: block;
-  font-size: calc(var(--board-tile-size) * 0.9);
+  font-size: calc(var(--board-tile-size) * 0.85);
   font-weight: 800;
   line-height: 1.2;
 }
@@ -28,20 +21,16 @@
 .track {
   height: calc(var(--board-tile-size) * 0.14);
   margin-top: calc(var(--board-tile-size) * 0.06);
-  background: #374151;
+  background: #374555;
   border-radius: 999px;
   overflow: hidden;
 }
 
 .bar {
   height: 100%;
-  background: #facc15;
+  background: #fbd606;
   border-radius: 999px;
   transition: width 1s linear;
-}
-
-.low {
-  border-color: #f59e0b;
 }
 
 .low .bar {
@@ -49,7 +38,6 @@
 }
 
 .urgent {
-  border-color: #dc2626;
   animation: timerBlink 1s ease-in-out infinite;
 }
 
@@ -58,13 +46,14 @@
 }
 
 .warning-text {
+  display: block;
   box-sizing: border-box;
   max-width: 100%;
-  padding: calc(var(--board-tile-size) * 0.04) calc(var(--board-tile-size) * 0.25);
-  background: #ffffff;
-  color: #991b1b;
-  border: 1.5px solid #991b1b;
-  border-radius: calc(var(--board-tile-size) * 0.25);
+  padding: calc(var(--board-tile-size) * 0.08) calc(var(--board-tile-size) * 0.3);
+  background: #b91c1c;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: calc(var(--board-tile-size) * 0.3);
   font-size: calc(var(--board-tile-size) * 0.42);
   font-weight: 700;
   line-height: 1.35;

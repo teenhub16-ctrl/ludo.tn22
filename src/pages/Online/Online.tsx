@@ -696,6 +696,19 @@ function InviteDialog({
 // ==========================================================================
 // بطاقة غرفة مفتوحة (اختيار اللون من الألوان المتبقية)
 // ==========================================================================
+// صورة اللاعب المنتظر في الغرفة (أو أول حرف من اسمه إن لم تكن له صورة)
+function SeatAvatar({ name, avatar, colour }: { name: string; avatar: string; colour: string }) {
+  const [bad, setBad] = useState(false);
+  const hex = COLOUR_INFO[colour]?.hex ?? '#fff';
+  return avatar && !bad ? (
+    <img src={avatar} alt="" className={styles.seatImg} style={{ borderColor: hex }} draggable={false} onError={() => setBad(true)} />
+  ) : (
+    <span className={styles.seatImg} style={{ borderColor: hex }}>
+      {Array.from(name)[0] ?? '?'}
+    </span>
+  );
+}
+
 function RoomCard({
   room,
   seatsLabel,
@@ -715,10 +728,20 @@ function RoomCard({
   // مباراة بين لاعبين فقط: بعد أن يختار الأول لوناً لا يبقى إلا اللون المقابل له (أزرق↔أخضر، أحمر↔أصفر)
   const OPP: Record<string, string> = { blue: 'green', green: 'blue', red: 'yellow', yellow: 'red' };
   const onlyOpp = room && room.seats === 2 && taken.length === 1 ? OPP[taken[0]] : '';
+  const players = room && room.players ? room.players : [];
+  const names = players.map((p) => p.name).filter((n) => n);
+  const namesText =
+    names.length <= 1 ? names.join('') : names.slice(0, -1).join('، ') + ' و' + names[names.length - 1];
   return (
     <div className={styles.roomCard}>
       <div className={styles.roomHead}>
         {room ? `غرفة ${room.count}/${room.seats} ${seatsLabel}` : title ?? 'غرفة جديدة أو أقرب غرفة متاحة'}
+        {room && !room.inside && namesText && (
+          <>
+            {' · '}
+            <b className={styles.roomWaiting}>ينتظرك: {namesText}</b>
+          </>
+        )}
       </div>
       {room && room.inside ? (
         <button type="button" className={styles.btnGold} onClick={() => onEnter(room.id)}>
@@ -728,6 +751,16 @@ function RoomCard({
         <div className={styles.colours}>
           {ALL_COLOURS.filter((c) => !onlyOpp || c === onlyOpp || taken.includes(c)).map((c) => {
             const isTaken = taken.includes(c);
+            const who = players.find((p) => p.colour === c);
+            if (isTaken && who) {
+              return (
+                <button key={c} type="button" disabled className={styles.colourSeat} title={who.name}>
+                  <SeatAvatar name={who.name} avatar={who.avatar} colour={c} />
+                  <span className={styles.seatName}>{who.name}</span>
+                  <span className={styles.seatColour}>{COLOUR_INFO[c].name}</span>
+                </button>
+              );
+            }
             return (
               <button
                 key={c}
@@ -1127,6 +1160,7 @@ export default function Online() {
                   {rooms.length === 0 && (
                     <RoomCard
                       room={null}
+                      title="لا أحد ينتظر الآن، كن أول من يدخل"
                       seatsLabel="لاعبين"
                       disabled={busy}
                       onPick={(c, id) => void join(c, id)}

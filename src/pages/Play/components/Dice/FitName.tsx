@@ -50,7 +50,7 @@ export default function FitName({ name }: { name: string }) {
   }, [name]);
 
   return (
-    <span ref={boxRef} className={styles.playerName} style={{ ['--name-scale' as string]: String(scale) }} title={name}>
+    <span ref={boxRef} className={styles.playerName} style={{ '--name-scale': String(scale) } as React.CSSProperties} title={name}>
       <span ref={textRef} className={styles.playerNameText}>
         {name}
       </span>

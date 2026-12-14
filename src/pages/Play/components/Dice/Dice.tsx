@@ -115,36 +115,37 @@ export default function Dice({ colour, playerName }: Props) {
       className={clsx(styles.diceContainer, styles[colour])}
       style={{ '--player-colour': playerColours[colour] } as React.CSSProperties}
     >
-      <div className={styles.row}>
-        <div style={{ position: 'relative', display: 'flex', flex: 'none' }}>{/* BANK-PATCH */}
-          <button
-            className={clsx(styles.dice, {
-              [styles.active]: !isDiceDisabled || isBotTurn || isObservedTurn,
-            })}
-            style={isObservedTurn ? { cursor: 'default' } : undefined}
-            tabIndex={isDiceDisabled ? -1 : undefined}
-            title={!isDiceDisabled ? 'Roll Dice (Press D)' : undefined}
-            disabled={isDiceDisabled}
-            type="button"
-            onClick={handleDiceClick}
-          >
-            <img
-              src={isPlaceholderShowing ? dicePlaceholder : getDiceImage(diceNumber)}
-              alt="Dice image"
-              aria-hidden="true"
-            />
-          </button>
-          <PlayerBank colour={colour} />{/* BANK-PATCH */}
-        </div>
-        <div className={styles.playerInfo}>
-          <FitName name={playerName} />
-        </div>
+      <div className={styles.diceCell}>{/* BANK-PATCH */}
+        <button
+          className={clsx(styles.dice, {
+            [styles.active]: !isDiceDisabled || isBotTurn || isObservedTurn,
+          })}
+          style={isObservedTurn ? { cursor: 'default' } : undefined}
+          tabIndex={isDiceDisabled ? -1 : undefined}
+          title={!isDiceDisabled ? 'Roll Dice (Press D)' : undefined}
+          disabled={isDiceDisabled}
+          type="button"
+          onClick={handleDiceClick}
+        >
+          <img
+            src={isPlaceholderShowing ? dicePlaceholder : getDiceImage(diceNumber)}
+            alt="Dice image"
+            aria-hidden="true"
+          />
+        </button>
+        <PlayerBank colour={colour} />{/* BANK-PATCH */}
       </div>
-      <div className={styles.badgeRow}>
+      <div className={styles.nameCell}>
+        <FitName name={playerName} />
+      </div>
+      <div className={styles.clockCell}>
+        <TurnTimer colour={colour} part="clock" />
+      </div>
+      <div className={styles.badgeCell}>
         <PlayerChatBadge colour={colour} />{/* CHAT-PATCH */}
       </div>
-      <div className={styles.statusRow}>
-        <TurnTimer colour={colour} />
+      <div className={styles.warnCell}>
+        <TurnTimer colour={colour} part="warning" />
       </div>
     </div>
   );
