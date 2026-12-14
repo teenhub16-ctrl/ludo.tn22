@@ -30,14 +30,8 @@ export const useRollDice = () => {
       const diceNumber = bag[index];
       dispatch(setIsPlaceholderShowing({ colour, isPlaceholderShowing: false }));
 
-      if (diceNumber === 6) dispatch(incrementNumberOfConsecutiveSix(colour));
+            if (diceNumber === 6) dispatch(incrementNumberOfConsecutiveSix(colour));
       else dispatch(resetNumberOfConsecutiveSix(colour));
-      const player = store.getState().players.players.find((p) => p.colour === colour)!;
-      if (player.numberOfConsecutiveSix === 3) {
-        dispatch(resetNumberOfConsecutiveSix(colour));
-        saveState(store.getState());
-        return -1;
-      }
 
       dispatch(setDiceNumber({ colour, randomIndex: index }));
       saveState(store.getState());

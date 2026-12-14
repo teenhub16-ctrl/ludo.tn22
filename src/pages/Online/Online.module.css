@@ -1,0 +1,441 @@
+.page {
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-image: url('../../assets/bg-rooms.jpg');
+  background-size: cover;
+  background-position: center;
+  font-family: system-ui, 'Segoe UI', Tahoma, Arial, sans-serif;
+  color: #f8fafc;
+}
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 14px 60px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.back {
+  color: #facc15;
+  text-decoration: none;
+  border: 1px solid #facc15;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+.balance {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1c1c3a;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 15px;
+}
+.h1 {
+  text-align: center;
+  color: #facc15;
+  font-size: 24px;
+  margin: 10px 0 14px;
+}
+.h2 {
+  color: #facc15;
+  font-size: 18px;
+  margin: 8px 0 10px;
+}
+.card {
+  background: rgba(11, 25, 44, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.sub {
+  color: #e2e8f0;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.hint {
+  color: #cbd5e1;
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.7;
+}
+.warn {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #fecaca;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.7;
+}
+.banner {
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(34, 197, 94, 0.6);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.chip,
+.chipOn {
+  flex: 1 1 28%;
+  min-width: 84px;
+  padding: 11px 8px;
+  border-radius: 10px;
+  border: 2px solid #3b5bdb;
+  background: #fff;
+  color: #1c1c3a;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chipOn {
+  background: #facc15;
+  border-color: #facc15;
+  color: #1c1c3a;
+}
+.win {
+  background: #1d4ed8;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  font-size: 16px;
+  margin-top: 6px;
+}
+.win b {
+  color: #facc15;
+  font-size: 20px;
+}
+.roomCard {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.roomHead {
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+.colours {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.colourBtn,
+.colourTaken {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 13px;
+  cursor: pointer;
+}
+.colourBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.colourTaken {
+  opacity: 0.35;
+  border-color: #64748b;
+  cursor: not-allowed;
+}
+.bird {
+  display: block;
+  object-fit: contain;
+}
+.mine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+.mineText {
+  flex: 1 1 160px;
+  font-size: 14px;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 8px 0;
+}
+.slotFull,
+.slotEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 110px;
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+}
+.slotFull {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+}
+.slotEmpty {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: #94a3b8;
+}
+.slotName {
+  font-size: 15px;
+  font-weight: 700;
+}
+.slotColour {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.btnGold,
+.btnDanger,
+.btnGhost,
+.btnSmall,
+.btnSmallDanger {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 11px 16px;
+}
+.btnGold {
+  background: #facc15;
+  color: #1c1c3a;
+  width: 100%;
+}
+.banner .btnGold {
+  width: auto;
+}
+.btnDanger {
+  background: #dc2626;
+  color: #fff;
+  flex: 1 1 140px;
+}
+.btnGhost {
+  background: transparent;
+  color: #f8fafc;
+  border: 1px solid #94a3b8;
+  flex: 1 1 140px;
+}
+.btnSmall {
+  background: #facc15;
+  color: #1c1c3a;
+  padding: 8px 14px;
+}
+.btnSmallDanger {
+  background: #dc2626;
+  color: #fff;
+  padding: 8px 14px;
+}
+.chip:disabled,
+.chipOn:disabled,
+.btnGold:disabled,
+.btnDanger:disabled,
+.btnGhost:disabled,
+.btnSmall:disabled,
+.btnSmallDanger:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.conn {
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  color: #fde68a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  margin: 10px 0;
+  text-align: center;
+}
+.noticeStack {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.noticeInfo,
+.noticeWarn,
+.noticeOk,
+.noticeErr {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #0b1a30;
+  color: #f8fafc;
+  border-right: 8px solid #38bdf8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  animation: noticeIn 0.3s ease-out;
+}
+.noticeWarn {
+  border-right-color: #f59e0b;
+}
+.noticeOk {
+  border-right-color: #22c55e;
+}
+.noticeErr {
+  border-right-color: #ef4444;
+}
+.noticeIcon {
+  font-size: 30px;
+  line-height: 1;
+}
+.noticeBody {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.noticeTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fde047;
+}
+.noticeText {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #f1f5f9;
+}
+@keyframes noticeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ---------- الغرف الخاصة ---------- */
+.colourPicked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border-radius: 10px;
+  border: 3px solid #facc15;
+  background: #1e293b;
+  color: #fde047;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+}
+.shareBox {
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.shareTitle {
+  color: #fde047;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.shareLink {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #e2e8f0;
+  word-break: break-all;
+  text-align: left;
+  margin-bottom: 4px;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(2, 8, 20, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow-y: auto;
+}
+.dialog {
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  overflow-y: auto;
+  background: #0b1a30;
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+.dialogTitle {
+  color: #facc15;
+  font-size: 20px;
+  text-align: center;
+  margin: 0 0 10px;
+}
+.dialogRows {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 4px 12px;
+  margin: 8px 0;
+}
+.dialogRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 15px;
+}
+.dialogRow:last-child {
+  border-bottom: none;
+}
+.dialogRow b {
+  color: #facc15;
+}

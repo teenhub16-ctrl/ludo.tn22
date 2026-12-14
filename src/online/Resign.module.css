@@ -1,0 +1,74 @@
+.btn {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #ffffff;
+  background: #7f1d1d;
+  border: 1px solid #000000;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.dialog {
+  width: min(92vw, 380px);
+  background: #0f172a;
+  color: #ffffff;
+  border: 2px solid #fce10f;
+  border-radius: 16px;
+  padding: 18px 16px;
+  font-family: inherit;
+}
+.title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #fce10f;
+}
+.text {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.err {
+  margin: 0 0 10px;
+  color: #fca5a5;
+  font-size: 14px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.danger,
+.cancel {
+  flex: 1;
+  min-width: 120px;
+  padding: 9px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+.danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+.cancel {
+  background: #334155;
+  color: #ffffff;
+}

@@ -5,28 +5,23 @@ import { PWAUpdater } from './components/PWAUpdater/PWAUpdater';
 import ErrorBoundaryPage from './pages/ErrorBoundary/ErrorBoundary';
 import './fonts.css';
 import './index.css';
+import { SITE_NAME, gameUrl } from './siteConfig';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const schemaData = {
     '@context': 'https://schema.org',
     '@type': ['VideoGame', 'WebApplication'],
-    name: 'LibreLudo',
-    url: 'https://libreludo.org/',
+    name: SITE_NAME,
+    url: gameUrl(),
     description:
-      'Play Ludo free in your browser. Ad-free, open-source, with local multiplayer and bot opponents. No downloads, no logins, no tracking.',
+      'Play Ludo in your browser against bot opponents or with friends on the same device. No downloads needed.',
     playMode: ['MultiPlayer', 'SinglePlayer'],
     genre: ['Board Game', 'Local Multiplayer', 'Casual Game'],
     applicationCategory: 'Game',
     inLanguage: 'en',
     operatingSystem: 'Any',
-    isAccessibleForFree: true,
-    sameAs: 'https://github.com/priyanshurav/libreludo',
     license: 'https://www.gnu.org/licenses/agpl-3.0.html',
-    author: {
-      '@type': 'Person',
-      name: 'Priyanshu Rav',
-      url: 'https://github.com/priyanshurav',
-    },
+    isBasedOn: 'https://github.com/priyanshurav/ludo.tn',
   };
 
   return (
@@ -35,15 +30,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <link rel="canonical" href="https://libreludo.org/" />
         <meta
           name="description"
-          content="Play Ludo free in your browser. Ad-free, open-source, with local multiplayer and bot opponents. No downloads, no logins, no tracking."
+          content="Play Ludo in your browser against bot opponents or with friends on the same device. No downloads needed."
         />
 
         <meta name="theme-color" content="#7C5FFF" />
-        <meta name="apple-mobile-web-app-title" content="LibreLudo" />
-        <meta property="og:site_name" content="LibreLudo" />
+        <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+        <meta property="og:site_name" content={SITE_NAME} />
 
         <link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96" />
         <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />

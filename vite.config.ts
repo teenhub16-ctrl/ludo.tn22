@@ -27,8 +27,8 @@ export default defineConfig({
     },
   },
   define: {
-    __LIBRELUDO_VERSION__: JSON.stringify(version),
-    __LIBRELUDO_LICENSE__: JSON.stringify(license),
+    __Ludotn_VERSION__: JSON.stringify(version),
+    __Ludotn_LICENSE__: JSON.stringify(license),
   },
   plugins: [
     reactRouter(),

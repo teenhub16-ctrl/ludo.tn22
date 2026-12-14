@@ -4,6 +4,7 @@
   --player-name-spacing: calc(var(--board-tile-size) * 0.25);
   height: var(--board-side-length);
   width: var(--board-side-length);
+  outline: 3px solid #ffffff;
 
   & .board-image {
     height: var(--board-side-length);

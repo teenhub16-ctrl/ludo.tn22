@@ -5,6 +5,7 @@ import { useCleanup } from '../../hooks/useCleanup';
 import type { TPlayerInitData } from '../../types';
 import { isStorageSupported, saveExists } from '../../game/storage/storage';
 import { playSound, unlockAllSounds } from '../../utils/sounds';
+import { NO_INDEX, SITE_NAME } from '../../siteConfig';
 
 let hasWarnedAboutStorage = false;
 
@@ -36,4 +37,4 @@ export default function Play() {
   return !initData && !saveExists() ? <Navigate to="/setup" /> : <Game initData={initData} />;
 }
 
-export const meta: MetaFunction = () => [{ title: 'Play LibreLudo' }];
+export const meta: MetaFunction = () => [{ title: `Play ${SITE_NAME}` }, NO_INDEX];

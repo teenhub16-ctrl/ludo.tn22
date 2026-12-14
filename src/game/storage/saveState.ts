@@ -1,9 +1,11 @@
 import { SAVE_VERSION } from './constants';
+import { isOnlineMode } from '../../online/onlineMode'; // ONLINE-PATCH
 import type { TStoredStateSchema, TStoredTokenSchema, TStoredPlayerSchema } from './schema';
 import { storeSaveInStorage } from './storage';
 import type { RootState } from '../../state/store';
 
 export const saveState = (currentState: RootState): void => {
+if (isOnlineMode()) return; // ONLINE-PATCH: لا نحفظ المباراة الأونلاين في المتصفح
   if (currentState.players.isAnyTokenMoving) throw new Error('Cannot save while tokens are moving');
   if (currentState.players.isGameEnded) throw new Error('Cannot save a finished game');
   const players = currentState.players.players;

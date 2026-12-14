@@ -3,6 +3,7 @@ import styles from './NotFound.module.css';
 import { useEffect } from 'react';
 import { useCleanup } from '../../hooks/useCleanup';
 import { H } from '../../components/H/H';
+import { NO_INDEX } from '../../siteConfig';
 
 export default function NotFound() {
   const cleanup = useCleanup();
@@ -27,4 +28,4 @@ export default function NotFound() {
   );
 }
 
-export const meta: MetaFunction = () => [{ title: '404 Not Found' }];
+export const meta: MetaFunction = () => [{ title: '404 Not Found' }, NO_INDEX];

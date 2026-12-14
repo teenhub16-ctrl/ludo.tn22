@@ -8,22 +8,23 @@ import styles from './HomePage.module.css';
 import clsx from 'clsx';
 import { logError } from '../../utils/logError';
 import { H } from '../../components/H/H';
+import { SITE_NAME, canonicalLink, gameUrl } from '../../siteConfig';
 
 export default function HomePage() {
   const cleanup = useCleanup();
 
   const share = async () => {
     const shareData: ShareData = {
-      title: 'LibreLudo',
-      text: 'Play Ludo locally with friends on LibreLudo!',
-      url: 'https://libreludo.org/',
+      title: SITE_NAME,
+      text: `Play Ludo with friends on ${SITE_NAME}!`,
+      url: gameUrl(),
     };
 
     try {
       if (navigator.share) {
         await navigator.share(shareData);
       } else {
-        await navigator.clipboard.writeText('https://libreludo.org/');
+        await navigator.clipboard.writeText(gameUrl());
         alert('Link copied to clipboard!');
       }
     } catch (e) {
@@ -40,7 +41,7 @@ export default function HomePage() {
       <main className={styles.homePage}>
         <section className={styles.welcome}>
           <h1>
-            <span>Welcome to</span> LibreLudo
+            <span>Welcome to</span> {SITE_NAME}
           </h1>
           <p>An ad-free, open-source Ludo game with local multiplayer and bot opponents</p>
           <nav className={styles.ctaButtons}>
@@ -102,8 +103,8 @@ export default function HomePage() {
               href="/LICENSE.txt"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Read the LibreLudo AGPLv3 License"
-              title="Read the LibreLudo AGPLv3 License"
+              aria-label="Read the AGPLv3 License"
+              title="Read the AGPLv3 License"
             >
               AGPLv3
             </a>
@@ -111,7 +112,7 @@ export default function HomePage() {
         </div>
         <div className={styles.footerActions}>
           <a
-            href="https://github.com/priyanshurav/libreludo"
+            href="https://github.com/priyanshurav/ludo.tn"
             target="_blank"
             aria-label="View Source on GitHub"
             title="View Source on GitHub"
@@ -132,8 +133,8 @@ export default function HomePage() {
           </a>
           <button
             className={styles.iconBtn}
-            aria-label="Share LibreLudo"
-            title="Share LibreLudo"
+            aria-label={`Share ${SITE_NAME}`}
+            title={`Share ${SITE_NAME}`}
             onClick={share}
           >
             <ShareIcon />
@@ -144,4 +145,7 @@ export default function HomePage() {
   );
 }
 
-export const meta: MetaFunction = () => [{ title: 'LibreLudo | Free and Open Source Ludo Game' }];
+export const meta: MetaFunction = () => [
+  { title: `${SITE_NAME} | Play Ludo in your browser` },
+  canonicalLink(),
+];

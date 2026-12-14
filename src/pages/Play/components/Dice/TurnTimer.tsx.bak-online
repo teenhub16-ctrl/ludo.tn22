@@ -1,0 +1,44 @@
+import { useTurnTimer } from '../../../../hooks/useTurnTimer';
+import type { TPlayerColour } from '../../../../types';
+import styles from './TurnTimer.module.css';
+
+type Props = {
+  colour: TPlayerColour;
+};
+
+// مدة الدور بالثواني (للعرض فقط في شريط التقدم)
+const TURN_DURATION = 180;
+
+export default function TurnTimer({ colour }: Props) {
+  const { timeLeft, isActive, showWarning } = useTurnTimer(colour);
+  if (!isActive) return null;
+
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+  const display = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  const isUrgent = timeLeft <= 30;
+  const isLow = timeLeft <= 60;
+  const percent = Math.max(0, Math.min(100, (timeLeft / TURN_DURATION) * 100));
+
+  // اللاعبان السفليان (الأزرق والأصفر): المؤقت يظهر تحت النرد
+  // اللاعبان العلويان (الأحمر والأخضر): المؤقت يظهر فوق النرد
+  const isBottom = colour === 'blue' || colour === 'yellow';
+
+  return (
+    <div className={`${styles.timerWrapper} ${isBottom ? styles.bottom : styles.top}`}>
+      <div
+        className={`${styles.timerDisplay} ${isLow ? styles.low : ''} ${isUrgent ? styles.urgent : ''}`}
+      >
+        <span className={styles.timerText}>{display}</span>
+        <div className={styles.track}>
+          <div className={styles.bar} style={{ width: `${percent}%` }} />
+        </div>
+      </div>
+      {showWarning && (
+        <span className={styles.warningText}>
+          إذا انتهى الوقت دون أن تلعب ستُعتبر منسحبًا
+        </span>
+      )}
+    </div>
+  );
+}

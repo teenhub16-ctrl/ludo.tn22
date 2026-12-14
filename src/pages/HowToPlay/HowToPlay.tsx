@@ -4,6 +4,7 @@ import Note from '../../components/Note/Note';
 import styles from './HowToPlay.module.css';
 import { useCleanup } from '../../hooks/useCleanup';
 import { H } from '../../components/H/H';
+import { SITE_NAME, canonicalLink } from '../../siteConfig';
 
 export default function HowToPlay() {
   const cleanup = useCleanup();
@@ -15,10 +16,10 @@ export default function HowToPlay() {
       <main className={styles.howToPlay}>
         <section className={styles.introduction}>
           <h1>
-            <H c="🎲" /> How to Play LibreLudo
+            <H c="🎲" /> How to Play Ludo
           </h1>
           <p>
-            Welcome to the colorful world of LibreLudo! Whether you're new or need a refresher,
+            Welcome to the colorful world of Ludo! Whether you're new or need a refresher,
             here's everything you need to know to play and win.
           </p>
         </section>
@@ -255,4 +256,7 @@ export default function HowToPlay() {
   );
 }
 
-export const meta: MetaFunction = () => [{ title: 'LibreLudo - How to Play' }];
+export const meta: MetaFunction = () => [
+  { title: `${SITE_NAME} - How to Play Ludo` },
+  canonicalLink('how-to-play/'),
+];

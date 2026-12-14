@@ -9,7 +9,7 @@ export const transitionStates = {
   },
   backward: {
     timingFn: 'linear',
-    durationMs: 70,
+    durationMs: 40,
   },
 } as const satisfies Record<TTokenDirection, { durationMs: number; timingFn: Easing }>;
 

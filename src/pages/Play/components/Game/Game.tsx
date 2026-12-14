@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import BotDebugPanel from './BotDebugPanel';
 import { registerNewPlayer, setPlayerSequence } from '../../../../state/slices/playersSlice';
 import Board from '../Board/Board';
 import { useDispatch, useSelector, useStore } from 'react-redux';
@@ -19,6 +18,7 @@ import { useRollDice } from '../../../../hooks/useRollDice';
 import { playerSequences } from '../../../../game/players/constants';
 import { logError } from '../../../../utils/logError';
 import { saveState } from '../../../../game/storage/saveState';
+import { HUB_URL } from '../../../../siteConfig';
 
 export const EXIT_MESSAGE = 'Are you sure you want to exit?';
 
@@ -115,7 +115,8 @@ export default function Game({ initData }: Props) {
     return () => document.removeEventListener('visibilitychange', handlePageVisibilityChange);
   }, [dispatch, isGameEnded, store]);
 
-  const handleExitBtnClick = () => navigate('/');
+  // زر الخروج يعود إلى الواجهة الرئيسية في موقعك (رابط نسبي يعمل مع أي دومين)
+  const handleExitBtnClick = () => { window.location.href = HUB_URL; };
 
   return (
     <div
@@ -127,7 +128,6 @@ export default function Game({ initData }: Props) {
         } as React.CSSProperties
       }
     >
-    <BotDebugPanel />  
       <Board />
       <button
         type="button"

@@ -25,6 +25,8 @@ export const retrieveState = (currentState: RootState): TResult<RootState, Error
       currentPlayerColour: data.currentPlayerColour,
       players: [],
       playerSequence: playerSequences[playerCountToWord(numberOfPlayers)],
+            graceStartedAt: 0,
+      turnStartedAt: 0,
       isAnyTokenMoving: false,
       isGameEnded: false,
       playerFinishOrder: [],

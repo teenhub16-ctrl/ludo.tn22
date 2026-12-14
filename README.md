@@ -1,37 +1,37 @@
 <p align="center">
-  <img src="https://libreludo.org/icons/favicon.png" alt="LibreLudo Logo" width="120" />
+  <img src="https://ludo.tn.org/icons/favicon.png" alt="Ludo.tn Logo" width="120" />
 </p>
 
-<h1 align="center">🎲 LibreLudo</h1>
+<h1 align="center">🎲 Ludo.tn</h1>
 
 <p align="center">
   A modern, ad-free, open-source Ludo game with a clean UI, local multiplayer, and bot opponents.
 </p>
 
 <p align="center">
-  <a href="https://libreludo.org/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Play-Now-brightgreen?style=for-the-badge&logo=cloudflare" alt="Play LibreLudo" /></a>
-  <a href="LICENSE" target="_blank" rel="noopener noreferrer"><img alt="License badge" src="https://img.shields.io/github/license/priyanshurav/libreludo?style=for-the-badge"></a>
+  <a href="https://ludo.tn.org/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Play-Now-brightgreen?style=for-the-badge&logo=cloudflare" alt="Play Ludo.tn" /></a>
+  <a href="LICENSE" target="_blank" rel="noopener noreferrer"><img alt="License badge" src="https://img.shields.io/github/license/priyanshurav/ludo.tn?style=for-the-badge"></a>
 </p>
 
 ---
 
-## 🎮 Play LibreLudo
+## 🎮 Play Ludo.tn
 
-🟢 <a href="https://libreludo.org/" target="_blank" rel="noopener noreferrer">Click here to play the full game now</a> — no download needed. Just roll the dice and start playing!
+🟢 <a href="https://ludo.tn.org/" target="_blank" rel="noopener noreferrer">Click here to play the full game now</a> — no download needed. Just roll the dice and start playing!
 
 ---
 
 ## 📸 Screenshots
 
 <div align="center"> 
-  <img src=".github/assets/libreludo-homepage.jpg" alt="LibreLudo Homepage" width="100%" />
+  <img src=".github/assets/ludo.tn-homepage.jpg" alt="Ludo.tn Homepage" width="100%" />
 </div>
 
 <br />
 
 |                               Game Setup                                |                                 Gameplay                                  |
 | :---------------------------------------------------------------------: | :-----------------------------------------------------------------------: |
-| <img src=".github/assets/libreludo-setup.jpg" alt="Setup" width="100%"> | <img src=".github/assets/libreludo-play.jpg" alt="Gameplay" width="100%"> |
+| <img src=".github/assets/ludo.tn-setup.jpg" alt="Setup" width="100%"> | <img src=".github/assets/ludo.tn-play.jpg" alt="Gameplay" width="100%"> |
 
 ---
 
@@ -78,10 +78,10 @@ Contributions are welcome! Please read the [CONTRIBUTING.md](CONTRIBUTING.md) be
 
 ## 📜 License
 
-This software is licensed under the GNU Affero General Public License, version 3. See the <a href="https://github.com/priyanshurav/libreludo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> for more info.
+This software is licensed under the GNU Affero General Public License, version 3. See the <a href="https://github.com/priyanshurav/ludo.tn/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> for more info.
 
 ---
 
 ## ⚠️ No Affiliation or Endorsement
 
-Forks, derivative works, modifications, and third-party projects based on or derived from LibreLudo are independent works. They are not affiliated with, sponsored by, endorsed by, or approved by the LibreLudo project or its maintainers. Use of this codebase does not imply any association with or approval from the LibreLudo project.
+Forks, derivative works, modifications, and third-party projects based on or derived from Ludo.tn are independent works. They are not affiliated with, sponsored by, endorsed by, or approved by the Ludo.tn project or its maintainers. Use of this codebase does not imply any association with or approval from the Ludo.tn project.

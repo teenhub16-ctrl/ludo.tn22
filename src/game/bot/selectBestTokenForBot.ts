@@ -1,386 +1,465 @@
-import type { TCoordinate, TPlayerColour } from '../../types';
-import type { TToken } from '../../types';
+import type { TCoordinate, TPlayerColour, TToken } from '../../types';
 import {
+  areCoordsEqual,
+  getFinalCoord,
+  getHomeCoordForColour,
   isCoordASafeSpot,
+  isCoordInHomeEntryPathForColour,
   isTokenAhead,
   getDistanceBetweenTokens,
   getDistanceInTokenPath,
-  getHomeCoordForColour,
-  areCoordsEqual,
-  getFinalCoord,
 } from '../coords/logic';
-import { tokenPaths } from '../tokens/paths';
+import { tokenPaths, expandedGeneralTokenPath } from '../tokens/paths';
+import { isTokenMovable } from '../tokens/logic';
+import { SMART_WEIGHTS, SMART_LOGIC_CONFIG, ORIGINAL_WEIGHTS, ORIGINAL_LOGIC_CONFIG } from './constants';
 
-// ================================================================
-// ملف الطائر
-// ================================================================
-type TokenProfile = {
+type TMove = {
   token: TToken;
-  distToHome: number;
-  distTraveled: number;
-  isOnStar: boolean;
-  weightedThreats: number;
-  isRealSafeNow: boolean;
-  nearestBehind: number;
-  nearestAhead: number;
-  huntingBonus: number;
+  fromIndex: number;
+  destIndex: number;
+  dest: TCoordinate;
+  fromSafe: boolean;
+  destSafe: boolean;
+  attackersNow: number;
+  attackersAfter: number;
+  reachesHome: boolean;
+  capturedHumanProgress: number;
+  capturesTeammate: boolean;
+  abandonsHunt: boolean;
 };
 
-// ================================================================
-// الأوزان
-// ================================================================
-const W = {
-  REACH_HOME: 100_000_000,
-  EAT_HUMAN_BASE: 8_000_000,
-  EAT_HUMAN_PER_PROGRESS: 60_000,
-  EAT_HUMAN_URGENT: 5_000_000,
-  EXIT_AT_SIX: 2_500_000,
+// ==========================================================
+// 1. العقل الأصلي (الذي أرسلته من جهازك) - يعمل في الوضع المجاني
+// ==========================================================
+function selectBestTokenWithWeights(
+  botPlayerColour: TPlayerColour,
+  diceNumber: number,
+  allTokens: TToken[]
+): TToken | null {
+  const botTokens = allTokens.filter((t) => t.colour === botPlayerColour);
+  const movableBotTokens = botTokens.filter((t) => isTokenMovable(t, diceNumber));
+  const botTokenHomeCoord = getHomeCoordForColour(botPlayerColour);
+  const botTokenStartCoord = tokenPaths[botPlayerColour][0];
+  const activeOpponentTokens = allTokens.filter(
+    (t) =>
+      t.colour !== botPlayerColour &&
+      isTokenMovable(t) &&
+      expandedGeneralTokenPath.find((c) => areCoordsEqual(t.coordinates, c))
+  );
 
-  ENTER_STAR: 900_000,
-  STAY_ON_STAR: 700_000,
-  ESCAPE_DANGER: 1_500_000,
-  PROGRESS_PER_TILE: 3_000,
-  BACKWARD_BONUS: 150_000,
-  EAT_TEAMMATE: 150_000,
+  const tokenScores = botTokens.map<{ token: TToken; feasibilityScore: number }>((token) => {
+    let feasibilityScore = 0;
+    let finalCoord: TCoordinate | null = null;
 
-  THREAT_AT_1: 3_000_000,
-  THREAT_AT_2: 2_200_000,
-  THREAT_AT_3: 1_500_000,
-  THREAT_AT_4: 900_000,
-  THREAT_AT_5: 500_000,
-  THREAT_AT_6: 250_000,
+    const isUnlockable =
+      token.isLocked && !token.hasTokenReachedHome && diceNumber === ORIGINAL_LOGIC_CONFIG.UNLOCK_DICE_VALUE;
+    if (isUnlockable) {
+      feasibilityScore += ORIGINAL_WEIGHTS.UNLOCK_BONUS;
+      finalCoord = tokenPaths[token.colour][0];
+    } else {
+      finalCoord = getFinalCoord(token, diceNumber);
+      if (!isTokenMovable(token, diceNumber))
+        return { token, feasibilityScore: Number.NEGATIVE_INFINITY };
+    }
 
-  HUNTING_BONUS_AT_1: 250_000,
-  HUNTING_BONUS_AT_2: 150_000,
-  HUNTING_BONUS_AT_3: 80_000,
-  HUNTING_BONUS_AT_6: 30_000,
+    if (!finalCoord) return { token, feasibilityScore: Number.NEGATIVE_INFINITY };
 
-  LEAVE_STAR_BASE: 10_000_000,
-  LEAVE_STAR_PER_PROGRESS: 300_000,
-  LEAVE_STAR_TO_DANGER_EXTRA: 15_000_000,
-  SAFE_TO_DANGER: 5_000_000,
-  STACK_ON_TEAMMATE: 500_000,
-  PROGRESS_TAX: 100,
-};
+    const isFinalCoordSafe = isCoordASafeSpot(finalCoord, token.colour);
+    const isCurrentCoordSafe = isCoordASafeSpot(token.coordinates, token.colour);
+    const botTokensAtHome = botTokens.filter((t) => t.hasTokenReachedHome).length;
 
-// ================================================================
-// الدالة الرئيسية
-// ================================================================
-export function selectBestTokenForBot(
+    const endgameMultiplier =
+      botTokensAtHome >= ORIGINAL_LOGIC_CONFIG.ENDGAME_TOKEN_COUNT
+        ? ORIGINAL_LOGIC_CONFIG.ENDGAME_SCORE_MULTIPLIER
+        : ORIGINAL_LOGIC_CONFIG.DEFAULT_MULTIPLIER;
+
+    const safetyMultiplier =
+      botTokensAtHome > ORIGINAL_LOGIC_CONFIG.SAFETY_TOKEN_COUNT
+        ? ORIGINAL_LOGIC_CONFIG.SAFETY_SCORE_MULTIPLIER
+        : ORIGINAL_LOGIC_CONFIG.DEFAULT_MULTIPLIER;
+
+    const capturableTokens = allTokens.filter(
+      (t) =>
+        t.colour !== botPlayerColour &&
+        areCoordsEqual(finalCoord, t.coordinates) &&
+        !isCoordASafeSpot(t.coordinates, t.colour)
+    );
+    capturableTokens.forEach((t) => {
+      const distToEnd = getDistanceInTokenPath(
+        t.colour,
+        t.coordinates,
+        getHomeCoordForColour(t.colour)
+      );
+      const distTraveled = tokenPaths[t.colour].length - distToEnd;
+
+      feasibilityScore +=
+        ORIGINAL_WEIGHTS.CAPTURE_BASE + distTraveled * ORIGINAL_WEIGHTS.OPPONENT_PROGRESS_MULTIPLIER;
+    });
+
+    if (isFinalCoordSafe) feasibilityScore += ORIGINAL_WEIGHTS.SAFE_POSITION_BONUS;
+
+    const isTokenAlreadyInHomeEntryPath = isCoordInHomeEntryPathForColour(token.coordinates, token.colour);
+    const willTokenBeInHomeEntryPath = isCoordInHomeEntryPathForColour(finalCoord, token.colour);
+
+    if (willTokenBeInHomeEntryPath && !isTokenAlreadyInHomeEntryPath)
+      feasibilityScore += ORIGINAL_WEIGHTS.HOME_ENTRY_BONUS;
+
+    if (isTokenAlreadyInHomeEntryPath) feasibilityScore -= ORIGINAL_WEIGHTS.SAFE_TOKEN_MOVE_PENALTY;
+
+    if (token.isLocked) return { token, feasibilityScore };
+
+    const distFromHome = getDistanceInTokenPath(token.colour, token.coordinates, botTokenHomeCoord);
+    const distFromStart = getDistanceInTokenPath(token.colour, token.coordinates, botTokenStartCoord);
+    
+    const botTokensInCurrentCoord = movableBotTokens.filter((t) =>
+      areCoordsEqual(t.coordinates, token.coordinates)
+    ).length;
+
+    const canTokenReachHome = distFromHome === diceNumber;
+    if (canTokenReachHome) feasibilityScore += ORIGINAL_WEIGHTS.GOAL_COMPLETION_BONUS;
+
+    feasibilityScore -= distFromHome * ORIGINAL_WEIGHTS.BASE_DISTANCE_PENALTY * endgameMultiplier;
+
+    const oppTokensAtCurrentCoord = activeOpponentTokens.filter((oppToken) =>
+      areCoordsEqual(oppToken.coordinates, token.coordinates)
+    ).length;
+
+    const isCrowdedSafeSpotAndRolled6 =
+      diceNumber === ORIGINAL_LOGIC_CONFIG.UNLOCK_DICE_VALUE &&
+      isCurrentCoordSafe &&
+      oppTokensAtCurrentCoord > 0;
+    if (isCrowdedSafeSpotAndRolled6) feasibilityScore += ORIGINAL_WEIGHTS.CROWDED_EXIT_BONUS;
+
+    const botTokensInFinalCoord = movableBotTokens.filter((t) =>
+      areCoordsEqual(t.coordinates, finalCoord)
+    ).length;
+    if (botTokensInFinalCoord > 0 && !isFinalCoordSafe) {
+      feasibilityScore -= ORIGINAL_WEIGHTS.UNSAFE_STACKING_PENALTY;
+    }
+
+    let isSafeLaunchHunter = false;
+    let hasRefundedDistance = false;
+
+    for (let i = 0; i < activeOpponentTokens.length; i++) {
+      const oppToken = activeOpponentTokens[i];
+      const isBotTokenAheadOfOppTokenInFuture = isTokenAhead(
+        { ...token, coordinates: finalCoord },
+        oppToken
+      );
+      const futureDist = getDistanceBetweenTokens({ ...token, coordinates: finalCoord }, oppToken);
+      const isBotTokenAheadOfOppTokenCurrently = isTokenAhead(token, oppToken);
+      const currentDist = getDistanceBetweenTokens(token, oppToken);
+
+      if (
+        currentDist >= 1 &&
+        currentDist <= ORIGINAL_LOGIC_CONFIG.MAX_CHASE_LOOKAHEAD &&
+        !isBotTokenAheadOfOppTokenCurrently
+      ) {
+        const isThreatenedFromBehind = activeOpponentTokens.some((t) => {
+          const dist = getDistanceBetweenTokens(token, t);
+          const isOpponentBehind = isTokenAhead(token, t);
+          return isOpponentBehind && dist >= 1 && dist <= ORIGINAL_LOGIC_CONFIG.MAX_THREAT_LOOKAHEAD;
+        });
+
+        if (!isThreatenedFromBehind || isFinalCoordSafe) {
+          if (currentDist <= ORIGINAL_LOGIC_CONFIG.CRITICAL_COMBAT_RANGE)
+            feasibilityScore += ORIGINAL_WEIGHTS.SAFE_HUNT_CRITICAL_RANGE_BONUS;
+          feasibilityScore += ORIGINAL_WEIGHTS.SAFE_CHASE_BASE_BONUS;
+          if (!isThreatenedFromBehind) isSafeLaunchHunter = true;
+        }
+        else if (currentDist <= ORIGINAL_LOGIC_CONFIG.RISKY_HUNT_RANGE) {
+          feasibilityScore += ORIGINAL_WEIGHTS.RISKY_CHASE_BASE_BONUS;
+          if (currentDist <= ORIGINAL_LOGIC_CONFIG.CRITICAL_COMBAT_RANGE)
+            feasibilityScore += ORIGINAL_WEIGHTS.RISKY_HUNT_CRITICAL_RANGE_BONUS;
+        }
+      }
+
+      if (
+        currentDist >= 1 &&
+        currentDist <= ORIGINAL_LOGIC_CONFIG.MAX_THREAT_LOOKAHEAD &&
+        isBotTokenAheadOfOppTokenCurrently &&
+        !isCurrentCoordSafe
+      ) {
+        const distFromStart = tokenPaths[token.colour].length - distFromHome;
+        if (distFromStart > ORIGINAL_LOGIC_CONFIG.HIGH_INVESTMENT_DIST) {
+          feasibilityScore += ORIGINAL_WEIGHTS.HIGH_INVESTMENT_ESCAPE_PRIORITY;
+        } else {
+          feasibilityScore += ORIGINAL_WEIGHTS.LOW_INVESTMENT_ESCAPE_PRIORITY;
+        }
+      }
+
+      if (
+        futureDist >= 1 &&
+        futureDist <= ORIGINAL_LOGIC_CONFIG.MAX_THREAT_LOOKAHEAD &&
+        isBotTokenAheadOfOppTokenInFuture
+      ) {
+        const threats = activeOpponentTokens.filter((t) => {
+          const dist = getDistanceBetweenTokens({ ...token, coordinates: finalCoord }, t);
+          const isOpponentBehind = isTokenAhead({ ...token, coordinates: finalCoord }, t);
+          return isOpponentBehind && dist >= 1 && dist <= ORIGINAL_LOGIC_CONFIG.DANGER_ZONE_RANGE;
+        });
+        const isGoingIntoDanger =
+          isBotTokenAheadOfOppTokenInFuture &&
+          !isBotTokenAheadOfOppTokenCurrently &&
+          !isFinalCoordSafe &&
+          threats.length > 0;
+
+        if (isGoingIntoDanger)
+          feasibilityScore -=
+            ORIGINAL_WEIGHTS.IMMINENT_CAPTURE_PENALTY * threats.length * Math.max(1, distFromStart / 2);
+
+        const isEscaping =
+          isBotTokenAheadOfOppTokenCurrently && futureDist > currentDist && !isCurrentCoordSafe;
+
+        if (
+          isEscaping ||
+          (isFinalCoordSafe && isBotTokenAheadOfOppTokenCurrently && !isCurrentCoordSafe)
+        ) {
+          if (isEscaping) {
+            feasibilityScore += (futureDist - currentDist) * ORIGINAL_WEIGHTS.ESCAPE_DISTANCE_MULTIPLIER;
+          }
+          if (currentDist <= ORIGINAL_LOGIC_CONFIG.CRITICAL_COMBAT_RANGE) {
+            if (isEscaping) feasibilityScore += ORIGINAL_WEIGHTS.CRITICAL_ESCAPE_BONUS;
+            if (!hasRefundedDistance) {
+              feasibilityScore += distFromHome * ORIGINAL_WEIGHTS.BASE_DISTANCE_PENALTY * endgameMultiplier;
+              hasRefundedDistance = true;
+            }
+          }
+          if (isFinalCoordSafe) feasibilityScore += ORIGINAL_WEIGHTS.SAFE_HAVEN_BONUS;
+          else if (isEscaping) feasibilityScore -= ORIGINAL_WEIGHTS.UNSAFE_ESCAPE_PENALTY;
+        } else {
+          const isProtected = isFinalCoordSafe || willTokenBeInHomeEntryPath;
+          if (!isProtected && isCurrentCoordSafe && !isGoingIntoDanger)
+            feasibilityScore -= ORIGINAL_WEIGHTS.SAFE_SPOT_ABANDONMENT_PENALTY * safetyMultiplier;
+        }
+      }
+    }
+
+    if (isCurrentCoordSafe && !isSafeLaunchHunter && !isCrowdedSafeSpotAndRolled6) {
+      feasibilityScore -= ORIGINAL_WEIGHTS.SAFE_SPOT_EXIT_PENALTY;
+    }
+    else if (botTokensInCurrentCoord > 1) {
+      feasibilityScore += botTokensInCurrentCoord * ORIGINAL_WEIGHTS.STACK_SPLIT_BONUS;
+    }
+
+    return { token, feasibilityScore };
+  });
+  
+  if (tokenScores.length === 0) return null;
+  const maxScore = Math.max(...tokenScores.map((e) => e.feasibilityScore));
+  const tokensWithMaxFeasibilityScore = tokenScores
+    .filter((e) => e.feasibilityScore === maxScore)
+    .map((e) => e.token);
+
+  return (
+    tokensWithMaxFeasibilityScore[
+      Math.floor(Math.random() * tokensWithMaxFeasibilityScore.length)
+    ] || null
+  );
+}
+
+// ==========================================================
+// 2. عقلك المخصص (القواعد) - يعمل في الوضع المدفوع
+// ==========================================================
+function selectBestTokenWithRules(
   botPlayerColour: TPlayerColour,
   diceNumber: number,
   allTokens: TToken[],
-  teamColours: TPlayerColour[],
-  othersTargeted: Set<string>
+  teamColours: TPlayerColour[]
 ): TToken | null {
-  const enemyColours = new Set(
-    [...new Set(allTokens.map((t) => t.colour))].filter((c) => !teamColours.includes(c))
-  );
-  const enemyTokens = allTokens.filter(
-    (t) => enemyColours.has(t.colour) && !t.hasTokenReachedHome
-  );
   const myTokens = allTokens.filter(
     (t) => t.colour === botPlayerColour && !t.hasTokenReachedHome
   );
   if (myTokens.length === 0) return null;
 
-  // ============================================================
-  // 1. الوصول للنهاية
-  // ============================================================
-  const homeCoord = getHomeCoordForColour(botPlayerColour);
-  for (const token of myTokens) {
-    if (token.isLocked) continue;
-    const d = getDistanceInTokenPath(token.colour, token.coordinates, homeCoord);
-    if (d === diceNumber) return token;
-  }
+  const humanTokens = allTokens.filter(
+    (t) =>
+      t.colour !== botPlayerColour &&
+      !teamColours.includes(t.colour) &&
+      !t.hasTokenReachedHome &&
+      !t.isLocked
+  );
 
-  // ============================================================
-  // 2. أكل بشر (أولوية مطلقة)
-  // ============================================================
-  const humanEater = findHumanEater(myTokens, diceNumber, enemyTokens, othersTargeted);
-  if (humanEater) return humanEater;
+  const teammateTokens = allTokens.filter(
+    (t) =>
+      t.colour !== botPlayerColour &&
+      teamColours.includes(t.colour) &&
+      !t.hasTokenReachedHome &&
+      !t.isLocked
+  );
 
-  // ============================================================
-  // 3. التقييم العادي (يشمل الإخراج عند 6، أكل الزميل، البقاء في نجمة...)
-  // ============================================================
-  const profiles: TokenProfile[] = myTokens.map((t) => buildProfile(t, enemyTokens));
+  const indexOnPath = (colour: TPlayerColour, coord: TCoordinate): number =>
+    tokenPaths[colour].findIndex((c) => areCoordsEqual(c, coord));
 
-  const evaluations: { token: TToken; score: number }[] = [];
-  for (const profile of profiles) {
-    const score = scoreMove(profile, profiles, diceNumber, allTokens, enemyTokens, teamColours);
-    if (score !== null) evaluations.push({ token: profile.token, score });
-  }
+  const threatTokens = [...humanTokens, ...teammateTokens];
 
-  if (evaluations.length === 0) return null;
-  evaluations.sort((a, b) => b.score - a.score);
-  const best = evaluations[0].score;
-  const top = evaluations.filter((e) => e.score === best);
-  return top[Math.floor(Math.random() * top.length)].token;
-}
-
-// ================================================================
-// أكل بشر
-// ================================================================
-function findHumanEater(
-  myTokens: TToken[],
-  diceNumber: number,
-  enemyTokens: TToken[],
-  othersTargeted: Set<string>
-): TToken | null {
-  let best: { token: TToken; score: number } | null = null;
-  for (const token of myTokens) {
-    if (token.isLocked) continue;
-    const fc = getFinalCoord(token, diceNumber);
-    if (!fc) continue;
-    for (const enemy of enemyTokens) {
-      if (!areCoordsEqual(enemy.coordinates, fc)) continue;
-      if (isCoordASafeSpot(enemy.coordinates, enemy.colour)) continue;
-      const eDist = getDistanceInTokenPath(
-        enemy.colour,
-        enemy.coordinates,
-        getHomeCoordForColour(enemy.colour)
-      );
-      let score = W.EAT_HUMAN_BASE + (100 - eDist) * W.EAT_HUMAN_PER_PROGRESS;
-      if (eDist <= 10) score += W.EAT_HUMAN_URGENT * (11 - eDist);
-      if (othersTargeted.has(`${enemy.colour}-${enemy.id}`)) score *= 0.4;
-      if (!best || score > best.score) best = { token, score };
+  const attackersAt = (coord: TCoordinate): number => {
+    if (isCoordASafeSpot(coord, botPlayerColour)) return 0;
+    let count = 0;
+    for (const threat of threatTokens) {
+      const path = tokenPaths[threat.colour];
+      const index = indexOnPath(threat.colour, threat.coordinates);
+      if (index < 0) continue;
+      for (let dice = 1; dice <= 6; dice++) {
+        const target = path[index + dice];
+        if (!target) break;
+        if (areCoordsEqual(target, coord)) {
+          count++;
+          break;
+        }
+      }
     }
-  }
-  return best?.token ?? null;
-}
+    return count;
+  };
 
-// ================================================================
-// بناء ملف الطائر
-// ================================================================
-function buildProfile(token: TToken, enemyTokens: TToken[]): TokenProfile {
-  if (token.isLocked) {
-    return {
+  const huntedIndexes = (fromIndex: number): number[] => {
+    const result: number[] = [];
+    for (const human of humanTokens) {
+      if (isCoordASafeSpot(human.coordinates)) continue;
+      const humanIndex = indexOnPath(botPlayerColour, human.coordinates);
+      const distance = humanIndex - fromIndex;
+      if (humanIndex >= 0 && distance >= 1 && distance <= 6) result.push(humanIndex);
+    }
+    return result;
+  };
+
+  const moves: TMove[] = [];
+  let lockedOption: TToken | null = null;
+
+  for (const token of myTokens) {
+    if (token.isLocked) {
+      if (diceNumber === 6 && lockedOption === null) lockedOption = token;
+      continue;
+    }
+
+    const dest = getFinalCoord(token, diceNumber);
+    if (!dest) continue;
+
+    const fromIndex = indexOnPath(botPlayerColour, token.coordinates);
+    const destIndex = indexOnPath(botPlayerColour, dest);
+    if (fromIndex < 0 || destIndex < 0) continue;
+
+    const fromSafe = isCoordASafeSpot(token.coordinates, botPlayerColour);
+    const destSafe = isCoordASafeSpot(dest, botPlayerColour);
+    const attackersNow = fromSafe ? 0 : attackersAt(token.coordinates);
+    const attackersAfter = destSafe ? 0 : attackersAt(dest);
+
+    const captureAllowed = !isCoordASafeSpot(dest);
+
+    let capturedHumanProgress = -1;
+    if (captureAllowed) {
+      for (const human of humanTokens) {
+        if (!areCoordsEqual(human.coordinates, dest)) continue;
+        const progress = indexOnPath(human.colour, human.coordinates);
+        if (progress > capturedHumanProgress) capturedHumanProgress = progress;
+      }
+    }
+
+    const capturesTeammate =
+      captureAllowed && teammateTokens.some((t) => areCoordsEqual(t.coordinates, dest));
+
+    let abandonsHunt = false;
+    if (attackersNow === 0 && !destSafe) {
+      const hunted = huntedIndexes(fromIndex);
+      abandonsHunt = hunted.some((humanIndex) => destIndex > humanIndex);
+    }
+
+    moves.push({
       token,
-      distToHome: 999,
-      distTraveled: 0,
-      isOnStar: false,
-      weightedThreats: 0,
-      isRealSafeNow: true,
-      nearestBehind: 999,
-      nearestAhead: 999,
-      huntingBonus: 0,
-    };
+      fromIndex,
+      destIndex,
+      dest,
+      fromSafe,
+      destSafe,
+      attackersNow,
+      attackersAfter,
+      reachesHome: areCoordsEqual(dest, getHomeCoordForColour(botPlayerColour)),
+      capturedHumanProgress,
+      capturesTeammate,
+      abandonsHunt,
+    });
   }
-  const homeCoord = getHomeCoordForColour(token.colour);
-  const distToHome = getDistanceInTokenPath(token.colour, token.coordinates, homeCoord);
-  const distTraveled = tokenPaths[token.colour].length - distToHome;
-  const isOnStar = isCoordASafeSpot(token.coordinates, token.colour);
-  const enemies = readEnemiesAround(token, enemyTokens);
-  return {
-    token,
-    distToHome,
-    distTraveled,
-    isOnStar,
-    weightedThreats: isOnStar ? 0 : enemies.weightedThreats,
-    isRealSafeNow: isOnStar || enemies.weightedThreats === 0,
-    nearestBehind: enemies.nearestBehind,
-    nearestAhead: enemies.nearestAhead,
-    huntingBonus: enemies.huntingBonus,
-  };
-}
 
-// ================================================================
-// قراءة الأعداء حول طائر
-// ================================================================
-type EnemiesAround = {
-  weightedThreats: number;
-  nearestBehind: number;
-  nearestAhead: number;
-  huntingBonus: number;
-};
-
-function readEnemiesAround(token: TToken, enemyTokens: TToken[]): EnemiesAround {
-  const result: EnemiesAround = {
-    weightedThreats: 0,
-    nearestBehind: 999,
-    nearestAhead: 999,
-    huntingBonus: 0,
-  };
-  for (const enemy of enemyTokens) {
-    const dist = getDistanceBetweenTokens(token, enemy);
-    if (dist < 1 || dist > 6) continue;
-    // isTokenAhead(token, enemy) = true → token متقدم على enemy → enemy خلفي
-    if (isTokenAhead(token, enemy)) {
-      if (dist < result.nearestBehind) result.nearestBehind = dist;
-      result.weightedThreats += threatByDistance(dist);
-    } else {
-      if (dist < result.nearestAhead) result.nearestAhead = dist;
-      result.huntingBonus += huntingBonusByDistance(dist);
+  const pick = (list: TMove[], keyOf: (m: TMove) => number[]): TMove => {
+    let winner = list[0];
+    let winnerKey = keyOf(winner);
+    for (let i = 1; i < list.length; i++) {
+      const key = keyOf(list[i]);
+      for (let k = 0; k < key.length; k++) {
+        if (key[k] === winnerKey[k]) continue;
+        if (key[k] > winnerKey[k]) {
+          winner = list[i];
+          winnerKey = key;
+        }
+        break;
+      }
     }
+    return winner;
+  };
+
+  const humanCaptures = moves.filter((m) => m.capturedHumanProgress >= 0);
+  if (humanCaptures.length > 0) {
+    return pick(humanCaptures, (m) => [m.capturedHumanProgress, -m.attackersAfter]).token;
   }
-  return result;
-}
 
-function readEnemiesAroundCoord(coord: TCoordinate, movingToken: TToken, enemyTokens: TToken[]): EnemiesAround {
-  const dummy = { ...movingToken, coordinates: coord };
-  return readEnemiesAround(dummy, enemyTokens);
-}
+  if (lockedOption) return lockedOption;
 
-function threatByDistance(dist: number): number {
-  switch (dist) {
-    case 1: return W.THREAT_AT_1;
-    case 2: return W.THREAT_AT_2;
-    case 3: return W.THREAT_AT_3;
-    case 4: return W.THREAT_AT_4;
-    case 5: return W.THREAT_AT_5;
-    case 6: return W.THREAT_AT_6;
-    default: return 0;
+  if (moves.length === 0) return null;
+
+  const rescueToStar = moves.filter((m) => m.attackersNow > 0 && m.destSafe);
+  if (rescueToStar.length > 0) {
+    return pick(rescueToStar, (m) => [m.fromIndex]).token;
   }
-}
 
-function huntingBonusByDistance(dist: number): number {
-  switch (dist) {
-    case 1: return W.HUNTING_BONUS_AT_1;
-    case 2: return W.HUNTING_BONUS_AT_2;
-    case 3: return W.HUNTING_BONUS_AT_3;
-    case 4:
-    case 5:
-    case 6: return W.HUNTING_BONUS_AT_6;
-    default: return 0;
+  const rescueToQuiet = moves.filter(
+    (m) => m.attackersNow > 0 && !m.destSafe && m.attackersAfter < m.attackersNow
+  );
+  if (rescueToQuiet.length > 0) {
+    return pick(rescueToQuiet, (m) => [-m.attackersAfter, m.fromIndex]).token;
   }
+
+  const teammateCaptures = moves.filter((m) => m.capturesTeammate);
+  if (teammateCaptures.length > 0) {
+    return pick(teammateCaptures, (m) => [-m.attackersAfter, -m.fromIndex]).token;
+  }
+
+  const keepHunt = moves.filter((m) => !m.abandonsHunt);
+  const pool = keepHunt.length > 0 ? keepHunt : moves;
+
+  const homeMoves = pool.filter((m) => m.reachesHome);
+  if (homeMoves.length > 0) {
+    return pick(homeMoves, (m) => [m.fromIndex]).token;
+  }
+
+  const calmFromPlain = pool.filter((m) => !m.fromSafe && m.attackersAfter === 0);
+  if (calmFromPlain.length > 0) {
+    return pick(calmFromPlain, (m) => [m.destSafe ? 1 : 0, -m.fromIndex]).token;
+  }
+
+  const calmFromStar = pool.filter((m) => m.fromSafe && m.attackersAfter === 0);
+  if (calmFromStar.length > 0) {
+    return pick(calmFromStar, (m) => [m.destSafe ? 1 : 0, -m.fromIndex]).token;
+  }
+
+  return pick(pool, (m) => [m.attackersNow > 0 ? 1 : 0, -m.fromIndex, -m.attackersAfter]).token;
 }
 
-// ================================================================
-// تقييم حركة
-// ================================================================
-function scoreMove(
-  profile: TokenProfile,
-  allProfiles: TokenProfile[],
+// ==========================================================
+// 3. الحارس (المفتاح) - يقرر أي عقل سيتم استخدامه
+// ==========================================================
+export function selectBestTokenForBot(
+  botPlayerColour: TPlayerColour,
   diceNumber: number,
   allTokens: TToken[],
-  enemyTokens: TToken[],
-  teamColours: TPlayerColour[]
-): number | null {
-  const { token, distToHome, distTraveled, isOnStar } = profile;
+  teamColours: TPlayerColour[],
+  _othersTargeted: Set<string>
+): TToken | null {
+  
+  const isFreeMode = typeof window !== 'undefined' && (window as any).__LUDO_FREE_MODE__ === true;
 
-  // ============================================================
-  // طائر مقفل: يخرج فقط بـ 6 (يُقيَّم مع باقي الخيارات)
-  // ============================================================
-  if (token.isLocked) {
-    if (diceNumber !== 6) return null;
-    const startCoord = tokenPaths[token.colour][0];
-    const startIsStar = isCoordASafeSpot(startCoord, token.colour);
-    let score = W.EXIT_AT_SIX;
-    if (startIsStar) score += W.ENTER_STAR;
-    const enemiesAtStart = readEnemiesAroundCoord(startCoord, token, enemyTokens);
-    score -= enemiesAtStart.weightedThreats;
-    return score;
-  }
-
-  const finalCoord = getFinalCoord(token, diceNumber);
-  if (!finalCoord) return null;
-
-  const finalIsStar = isCoordASafeSpot(finalCoord, token.colour);
-  const enemiesAtFinal = readEnemiesAroundCoord(finalCoord, token, enemyTokens);
-
-  let score = 0;
-
-  // ============================================================
-  // أكل زميل (بوت آخر) — مكافأة صغيرة
-  // ============================================================
-  const teammateAtDest = allTokens.find(
-    (t) =>
-      teamColours.includes(t.colour) &&
-      t.colour !== token.colour &&
-      !t.hasTokenReachedHome &&
-      areCoordsEqual(t.coordinates, finalCoord)
-  );
-  if (teammateAtDest) {
-    // هل الزميل على مكان آمن؟ → لا يمكن أكله → مجرد تكديس
-    const teammateIsSafe = isCoordASafeSpot(teammateAtDest.coordinates, teammateAtDest.colour);
-    if (teammateIsSafe || finalIsStar) {
-      // لا أكل ممكن → منع التكديس فقط
-      if (!finalIsStar) score -= W.STACK_ON_TEAMMATE;
-    } else {
-      // أكل زميل → مكافأة صغيرة
-      score += W.EAT_TEAMMATE;
-    }
-  }
-
-  // ============================================================
-  // البقاء على نجمة
-  // ============================================================
-  if (isOnStar && finalIsStar) {
-    score += W.STAY_ON_STAR;
-    score += distTraveled * W.PROGRESS_PER_TILE;
-    return score;
-  }
-
-  // ============================================================
-  // مغادرة النجمة → عقوبة كبيرة
-  // ============================================================
-  if (isOnStar && !finalIsStar) {
-    const leaveCost = W.LEAVE_STAR_BASE + distTraveled * W.LEAVE_STAR_PER_PROGRESS;
-    score -= leaveCost;
-    if (enemiesAtFinal.weightedThreats > 0) {
-      score -= W.LEAVE_STAR_TO_DANGER_EXTRA;
-      score -= enemiesAtFinal.weightedThreats;
-    }
-    return score;
-  }
-
-  // ============================================================
-  // الدخول إلى نجمة
-  // ============================================================
-  if (!isOnStar && finalIsStar) {
-    score += W.ENTER_STAR;
-    score += distTraveled * W.PROGRESS_PER_TILE;
-    return score;
-  }
-
-  // ============================================================
-  // لا نجمة في الحالتين
-  // ============================================================
-  const wasSafe = profile.isRealSafeNow;
-  const willBeSafe = enemiesAtFinal.weightedThreats === 0;
-
-  if (!wasSafe && willBeSafe) {
-    // هروب من خطر → مكافأة كبيرة
-    score += W.ESCAPE_DANGER;
-    score += profile.weightedThreats;
-  } else if (wasSafe && !willBeSafe) {
-    // آمن → خطر → عقوبة
-    score -= W.SAFE_TO_DANGER;
-    score -= enemiesAtFinal.weightedThreats;
-  } else if (!wasSafe && !willBeSafe) {
-    // خطر → خطر
-    score -= enemiesAtFinal.weightedThreats;
-    score += profile.weightedThreats * 0.5;
+  if (isFreeMode) {
+    return selectBestTokenWithWeights(botPlayerColour, diceNumber, allTokens);
   } else {
-    // آمن → آمن
-    score += distTraveled * W.PROGRESS_PER_TILE;
+    return selectBestTokenWithRules(botPlayerColour, diceNumber, allTokens, teamColours);
   }
-
-  // مكافأة الصيد (أنا خلف عدو)
-  score += enemiesAtFinal.huntingBonus;
-
-  // عقوبة وجود عدو خلفي مباشرة
-  if (enemiesAtFinal.nearestBehind !== 999) {
-    score -= threatByDistance(enemiesAtFinal.nearestBehind);
-  }
-
-  // مكافأة الطائر المتخلف إذا كانت حركته آمنة
-  if (willBeSafe && isBackwardToken(profile, allProfiles)) {
-    score += W.BACKWARD_BONUS;
-  }
-
-  // ضريبة تقدم بسيطة (لتشجيع الحركة)
-  score -= distToHome * W.PROGRESS_TAX;
-
-  return score;
-}
-
-// ================================================================
-// هل هذا الطائر الأكثر تخلفًا؟
-// ================================================================
-function isBackwardToken(profile: TokenProfile, allProfiles: TokenProfile[]): boolean {
-  const unlocked = allProfiles.filter((p) => !p.token.isLocked);
-  if (unlocked.length === 0) return false;
-  const maxDist = Math.max(...unlocked.map((p) => p.distToHome));
-  return profile.distToHome === maxDist;
 }

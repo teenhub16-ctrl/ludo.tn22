@@ -1,13 +1,16 @@
+/* الحاوية بعرض نصف الرقعة إلا ملّيمتراً واحداً، حتى لا يلامس مستطيلُها مستطيلَ اللاعب المجاور */
 .dice-container {
   --dice-scale-factor: 2.60;
   --dice-margin: calc(var(--board-tile-size) * 0.25);
   --player-name-padding: calc(var(--board-tile-size) * 0.5);
   position: absolute;
+  box-sizing: border-box;
+  width: calc(var(--board-tile-size) * 7.5 - 1mm);
   padding: 0;
   margin: 0;
   display: flex;
-  align-items: center;
-  flex-direction: row;
+  flex-direction: column;
+  align-items: stretch;
 
   & * {
     user-select: none;
@@ -15,34 +18,83 @@
 
   &.blue {
     top: 100%;
+    left: 0;
     margin-top: var(--dice-margin);
   }
 
   &.red {
     bottom: 100%;
+    left: 0;
     margin-bottom: var(--dice-margin);
+    flex-direction: column-reverse;
   }
 
   &.green {
     bottom: 100%;
     right: 0;
     margin-bottom: var(--dice-margin);
-    flex-direction: row-reverse;
+    flex-direction: column-reverse;
   }
 
   &.yellow {
     top: 100%;
     right: 0;
     margin-top: var(--dice-margin);
-    flex-direction: row-reverse;
   }
 
-  &.green,
-  &.yellow {
-    & .player-name {
-      text-align: end;
-    }
+  &.green .row,
+  &.yellow .row {
+    flex-direction: row-reverse;
   }
+}
+
+/* صف النرد + مستطيل الاسم: الاسم يملأ كل ما بعد مربع النرد */
+.row {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+}
+
+.player-info {
+  flex: 1 1 0;
+  min-width: 0;
+  /* فراغ صغير من جهة النرد فقط، أما الطرف الآخر فيلتصق بحافة الحاوية ليبقى بين المستطيلين ملّيمتر واحد فقط */
+  margin: 0 0 0 calc(var(--board-tile-size) * 0.25);
+}
+
+.green .player-info,
+.yellow .player-info {
+  margin: 0 calc(var(--board-tile-size) * 0.25) 0 0;
+}
+
+/* صف المؤقت الصغير وعبارة التحذير: الطرف الخارجي من الحاوية */
+.status-row {
+  display: flex;
+  justify-content: center;
+}
+
+.status-row:not(:empty) {
+  margin: 0 0 calc(var(--board-tile-size) * 0.3);
+}
+
+/* صف الصورة وأيقونة الدردشة: تحت الاسم للسفليين وفوقه للعلويين */
+.badge-row {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  /* نحاذي الصورة مع عمود الاسم لا مع الحاوية كلها (بعد مربع النرد) */
+  padding-left: calc(var(--board-tile-size) * 2.85);
+}
+
+.green .badge-row,
+.yellow .badge-row {
+  padding-left: 0;
+  padding-right: calc(var(--board-tile-size) * 2.85);
+}
+
+.badge-row:not(:empty) {
+  margin: calc(var(--board-tile-size) * 0.45) 0;
 }
 
 .dice {
@@ -69,37 +121,56 @@
   }
 }
 
+/* مستطيل الاسم: حجمه ثابت دائماً، ويتغير حجم الخط داخله بحسب طول الاسم (--name-scale يحسبه المكوّن FitName) */
 .player-name {
-  padding: 0 var(--player-name-padding) 0 var(--player-name-padding);
+  --name-scale: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(var(--board-tile-size) * 1.3 + 4px);
+  padding: 0 calc(var(--board-tile-size) * 0.3);
   font-weight: bold;
-  font-size: calc(var(--board-tile-size) * 0.8);
-  color: var(--player-colour);
+  font-size: calc(var(--board-tile-size) * 0.9 * var(--name-scale));
+  line-height: 1.2;
+  color: #0A1929;
+  background-color: #ffffff;
+  border: 2px solid var(--player-colour);
+  border-radius: calc(var(--board-tile-size) * 0.60);
   cursor: default;
-  width: calc(var(--board-tile-size) * 5.5);
-  word-break: break-all;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.player-name-text {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 @keyframes pulse {
   0% {
     transform: translateY(0) scale(1);
-    box-shadow: 0 0 calc(var(--board-tile-size) / 8) calc(var(--board-tile-size) / 40)
-      var(--player-colour);
+    box-shadow:
+      0 0 calc(var(--board-tile-size) / 8) calc(var(--board-tile-size) / 40)
+        var(--player-colour),
+      0 0 calc(var(--board-tile-size) / 4) calc(var(--board-tile-size) / 20)
+        var(--player-colour);
   }
   50% {
     transform: translateY(calc(var(--board-tile-size) * -0.25)) scale(1.1);
-    box-shadow: 0 0 calc(var(--board-tile-size) / 4) calc(var(--board-tile-size) / 10)
-      var(--player-colour);
+    box-shadow:
+      0 0 calc(var(--board-tile-size) / 2) calc(var(--board-tile-size) / 8)
+        var(--player-colour),
+      0 0 calc(var(--board-tile-size) / 3) calc(var(--board-tile-size) / 5)
+        var(--player-colour);
   }
   100% {
     transform: translateY(0) scale(1);
-    box-shadow: 0 0 calc(var(--board-tile-size) / 8) calc(var(--board-tile-size) / 40)
-      var(--player-colour);
-  }  
-
- }  
-  .player-info {
-  display: flex;
-  flex-direction: column;
-  align-items: inherit;
-  position: relative;
+    box-shadow:
+      0 0 calc(var(--board-tile-size) / 8) calc(var(--board-tile-size) / 40)
+        var(--player-colour),
+      0 0 calc(var(--board-tile-size) / 4) calc(var(--board-tile-size) / 20)
+        var(--player-colour);
+  }
 }

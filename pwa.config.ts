@@ -2,15 +2,18 @@ import type { VitePWAOptions } from 'vite-plugin-pwa';
 
 export const pwaOptions: Partial<VitePWAOptions> = {
   outDir: 'build/client',
-  registerType: 'prompt',
+  // تحديث تلقائي: النسخة الجديدة تُفعَّل وحدها دون سؤال اللاعب
+  registerType: 'autoUpdate',
   filename: 'sw.js',
   injectRegister: false,
   manifest: {
-    name: 'LibreLudo',
-    short_name: 'LibreLudo',
-    description:
-      'A modern, ad-free, open-source Ludo game with a clean UI, local multiplayer, and bot opponents.',
-    start_url: '/',
+    name: 'Ludotn',
+    short_name: 'Ludotn',
+    description: 'Play Ludo in your browser against bot opponents or with friends on the same device.',
+    // مسارات نسبية إلى مجلد اللعبة: تعمل مع أي دومين
+    id: '/ludo/',
+    start_url: '/ludo/',
+    scope: '/ludo/',
     display: 'standalone',
     background_color: '#ffffff',
     theme_color: '#7C5FFF',
@@ -45,6 +48,6 @@ export const pwaOptions: Partial<VitePWAOptions> = {
     maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MB
     cleanupOutdatedCaches: true,
     clientsClaim: true,
-    skipWaiting: false,
+    skipWaiting: true,
   },
 };

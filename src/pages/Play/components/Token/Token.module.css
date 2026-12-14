@@ -18,23 +18,25 @@
     filter: drop-shadow(0 15px 6px rgba(0, 0, 0, 0.4));
   }
 }
-
 .bouncer {
   display: block;
   width: 100%;
   height: 100%;
+  transition: filter 0.3s ease;
 
   &.active {
     animation: bounce 0.7s ease-in-out infinite;
     cursor: pointer;
+    /* هذا هو السطر السحري الذي سيضيف الهالة */
+    filter: drop-shadow(0 0 6px var(--glow-colour)) 
+            drop-shadow(0 0 14px var(--glow-colour));
   }
 }
-
 .svg {
   display: block;
   width: 100%;
   height: 100%;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1.5);
 }
 
 @keyframes bounce {

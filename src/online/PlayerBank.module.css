@@ -1,0 +1,50 @@
+.bank {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--board-tile-size) * 0.12);
+  padding: 0 calc(var(--board-tile-size) * 0.22);
+  font-size: calc(var(--board-tile-size) * 0.5);
+  font-weight: 700;
+  line-height: 1.45;
+  border: 1.5px solid #0a1929;
+  border-radius: calc(var(--board-tile-size) * 0.4);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  z-index: 2;
+}
+.top {
+  top: calc(var(--board-tile-size) * -0.9);
+}
+.bottom {
+  bottom: calc(var(--board-tile-size) * -0.9);
+}
+.icon {
+  width: calc(var(--board-tile-size) * 0.46);
+  height: calc(var(--board-tile-size) * 0.46);
+}
+.ok {
+  background: #ffffff;
+  color: #0a1929;
+}
+.warn {
+  background: #f59e0b;
+  color: #1f1300;
+}
+.danger {
+  background: #dc2626;
+  color: #ffffff;
+  animation: bankBlink 1s ease-in-out infinite;
+}
+@keyframes bankBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}

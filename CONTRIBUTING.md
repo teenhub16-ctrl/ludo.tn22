@@ -1,12 +1,12 @@
-# Contributing to LibreLudo
+# Contributing to Ludo.tn
 
-Thanks for taking the time to contribute to **LibreLudo**. Contributions of all kinds are welcome, whether that's fixing bugs, improving the UI, adding features, writing tests, or even improving documentation.
+Thanks for taking the time to contribute to **Ludo.tn**. Contributions of all kinds are welcome, whether that's fixing bugs, improving the UI, adding features, writing tests, or even improving documentation.
 
 ---
 
 ## Core Development Principles
 
-LibreLudo is designed to be a fast, privacy-respecting PWA. To keep the codebase clean and performant, please keep the following boundaries in mind before starting work:
+Ludo.tn is designed to be a fast, privacy-respecting PWA. To keep the codebase clean and performant, please keep the following boundaries in mind before starting work:
 
 - Architecture: We use React, TypeScript, React Router (in framework mode), and Redux Toolkit. Ensure changes align with existing reducer patterns (avoid scattering global state locally), keep route files consistent with the existing structure under `src/pages`, and maintain strict type safety.
 - Dependencies: We actively minimize external dependencies to keep the app lightweight. If your feature requires a new npm package, please open an issue to discuss it first.
@@ -44,13 +44,13 @@ This project strictly uses **[pnpm](https://pnpm.io/)** as its package manager.
 
 ## Local setup
 
-LibreLudo requires <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js 22.22+</a>.
+Ludo.tn requires <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js 22.22+</a>.
 
 ```bash
 # Fork the repository on GitHub, then clone your fork
 # Replace YOUR_USERNAME with your GitHub username
-git clone https://github.com/YOUR_USERNAME/libreludo.git
-cd libreludo
+git clone https://github.com/YOUR_USERNAME/ludo.tn.git
+cd ludo.tn
 
 # Install dependencies
 pnpm install

@@ -21,6 +21,8 @@ type TPlayerState = {
   isAnyTokenMoving: boolean;
   isGameEnded: boolean;
   playerFinishOrder: TPlayerNameAndColour[];
+  graceStartedAt: number;
+  turnStartedAt: number;
 };
 
 export const initialState: TPlayerState = {
@@ -30,6 +32,8 @@ export const initialState: TPlayerState = {
   isAnyTokenMoving: false,
   isGameEnded: false,
   playerFinishOrder: [],
+  graceStartedAt: 0,
+  turnStartedAt: 0,
 };
 
 export function getPlayer(state: TPlayerState, colour: TPlayerColour) {
@@ -193,6 +197,40 @@ const reducers = {
     token.tokenAlignmentData = action.payload.newAlignmentData;
   },
 
+  setGraceStartedAt: (state: TPlayerState, action: PayloadAction<number>) => {
+    state.graceStartedAt = action.payload;
+  },
+
+  setTurnStartedAt: (state: TPlayerState, action: PayloadAction<number>) => {
+    state.turnStartedAt = action.payload;
+  },
+
+  // ONLINE-PATCH: إجراءات تُستعمل فقط في شاشة المباراة الأونلاين
+  hydrateOnlinePlayers: (
+    state: TPlayerState,
+    action: PayloadAction<{
+      players: TPlayer[];
+      sequence: TPlayerColour[];
+      turn: TPlayerColour;
+    }>
+  ) => {
+    state.players = action.payload.players;
+    state.playerSequence = action.payload.sequence;
+    state.currentPlayerColour = action.payload.turn;
+    state.isAnyTokenMoving = false;
+  },
+
+  removeOnlinePlayerTokens: (state: TPlayerState, action: PayloadAction<TPlayerColour>) => {
+    const p = state.players.find((x) => x.colour === action.payload);
+    if (p) p.tokens = [];
+  },
+
+  finishOnlineGame: (state: TPlayerState, action: PayloadAction<TPlayerNameAndColour>) => {
+    if (state.isGameEnded) return;
+    state.playerFinishOrder = [action.payload];
+    state.isGameEnded = true;
+  },
+
   clearPlayersState: () => initialState,
 };
 
@@ -217,6 +255,11 @@ export const {
   markTokenAsReachedHome,
   endGameByTimeout,
   setTokenAlignmentData,
+  setGraceStartedAt,
+  setTurnStartedAt,
+  hydrateOnlinePlayers,
+  removeOnlinePlayerTokens,
+  finishOnlineGame,
   clearPlayersState,
 } = playersSlice.actions;
 

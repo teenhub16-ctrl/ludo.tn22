@@ -13,28 +13,28 @@
     <rect x="0" y="0" width="100%" height="100%" fill="#800080" />
 
     <rect style="fill:none;stroke:#ffffff;stroke-width:6" width="131.98618" height="131.98618" x="13.381928" y="13.381912" />
-    <circle style="fill:#ff0000;stroke:#ffffff;stroke-width:2" cx="52.916664" cy="52.916664" r="13.229166" />
-    <circle style="fill:#ff0000;stroke:#ffffff;stroke-width:2" cx="105.83333" cy="105.83333" r="13.229166" />
-    <circle style="fill:#ff0000;stroke:#ffffff;stroke-width:2" cx="52.916664" cy="105.83333" r="13.229166" />
-    <circle style="fill:#ff0000;stroke:#ffffff;stroke-width:2" cx="105.83333" cy="52.916664" r="13.229166" />
+    <circle style="fill:#ff0000;stroke:#ffffff;stroke-width:2" cx="52.916664" cy="52.916664" r="22.229166" />
+    <circle style="fill:#ff0000;stroke:#ffffff;stroke-width:2" cx="105.83333" cy="105.83333" r="22.229166" />
+    <circle style="fill:#ff0000;stroke:#ffffff;stroke-width:2" cx="52.916664" cy="105.83333" r="22.229166" />
+    <circle style="fill:#ff0000;stroke:#ffffff;stroke-width:2" cx="105.83333" cy="52.916664" r="22.229166" />
 
     <rect style="fill:none;stroke:#ffffff;stroke-width:6" width="131.98618" height="131.98618" x="251.5069" y="251.5069" />
-    <circle style="fill:#ffff00;stroke:#ffffff;stroke-width:2" cx="291.04163" cy="291.04166" r="13.229166" />
-    <circle style="fill:#ffff00;stroke:#ffffff;stroke-width:2" cx="343.95831" cy="343.95831" r="13.229166" />
-    <circle style="fill:#ffff00;stroke:#ffffff;stroke-width:2" cx="291.04163" cy="343.95831" r="13.229166" />
-    <circle style="fill:#ffff00;stroke:#ffffff;stroke-width:2" cx="343.95831" cy="291.04166" r="13.229166" />
+    <circle style="fill:#ffff00;stroke:#ffffff;stroke-width:2" cx="291.04163" cy="291.04166" r="22.229166" />
+    <circle style="fill:#ffff00;stroke:#ffffff;stroke-width:2" cx="343.95831" cy="343.95831" r="22.229166" />
+    <circle style="fill:#ffff00;stroke:#ffffff;stroke-width:2" cx="291.04163" cy="343.95831" r="22.229166" />
+    <circle style="fill:#ffff00;stroke:#ffffff;stroke-width:2" cx="343.95831" cy="291.04166" r="22.229166" />
 
     <rect style="fill:none;stroke:#ffffff;stroke-width:6" width="131.98618" height="131.98618" x="13.3819" y="251.5069" />
-    <circle style="fill:#0000ff;stroke:#ffffff;stroke-width:2" cx="52.916637" cy="291.04166" r="13.229166" />
-    <circle style="fill:#0000ff;stroke:#ffffff;stroke-width:2" cx="105.8333" cy="343.95831" r="13.229166" />
-    <circle style="fill:#0000ff;stroke:#ffffff;stroke-width:2" cx="52.916637" cy="343.95831" r="13.229166" />
-    <circle style="fill:#0000ff;stroke:#ffffff;stroke-width:2" cx="105.8333" cy="291.04166" r="13.229166" />
+    <circle style="fill:#0000ff;stroke:#ffffff;stroke-width:2" cx="52.916637" cy="291.04166" r="22.229166" />
+    <circle style="fill:#0000ff;stroke:#ffffff;stroke-width:2" cx="105.8333" cy="343.95831" r="22.229166" />
+    <circle style="fill:#0000ff;stroke:#ffffff;stroke-width:2" cx="52.916637" cy="343.95831" r="22.229166" />
+    <circle style="fill:#0000ff;stroke:#ffffff;stroke-width:2" cx="105.8333" cy="291.04166" r="22.229166" />
 
     <rect style="fill:none;stroke:#ffffff;stroke-width:6" width="131.98618" height="131.98618" x="251.5069" y="13.381901" />
-    <circle style="fill:#00ff00;stroke:#ffffff;stroke-width:2" cx="291.04163" cy="52.916653" r="13.229166" />
-    <circle style="fill:#00ff00;stroke:#ffffff;stroke-width:2" cx="343.95831" cy="105.83332" r="13.229166" />
-    <circle style="fill:#00ff00;stroke:#ffffff;stroke-width:2" cx="291.04163" cy="105.83332" r="13.229166" />
-    <circle style="fill:#00ff00;stroke:#ffffff;stroke-width:2" cx="343.95831" cy="52.916653" r="13.229166" />
+    <circle style="fill:#00ff00;stroke:#ffffff;stroke-width:2" cx="291.04163" cy="52.916653" r="22.229166" />
+    <circle style="fill:#00ff00;stroke:#ffffff;stroke-width:2" cx="343.95831" cy="105.83332" r="22.229166" />
+    <circle style="fill:#00ff00;stroke:#ffffff;stroke-width:2" cx="291.04163" cy="105.83332" r="22.229166" />
+    <circle style="fill:#00ff00;stroke:#ffffff;stroke-width:2" cx="343.95831" cy="52.916653" r="22.229166" />
 
     <path style="fill:#0000ff;stroke:#ff1493;stroke-width:0.5" d="m 701.4375,950.8125 v -48.75 H 750 798.5625 v 48.75 48.75 H 750 701.4375 Z" transform="scale(0.26458333)" />
     <path style="fill:#0000ff;stroke:#ff1493;stroke-width:0.5" d="m 701.4375,1050.5 v -48.8125 H 750 798.5625 v 48.8125 48.8125 H 750 701.4375 Z" transform="scale(0.26458333)" />
@@ -78,59 +78,59 @@
     <g id="path671"><path style="fill:#ff0000" d="m 6.6152344,198.17383 v 1.05664 H 19.714844 v -1.05664 z" /><path style="fill:#9c1a15;stroke-linecap:round" d="m 16.804687,194.99805 a 0.52916503,0.52916503 0 0 0 -0.373046,0.15429 0.52916503,0.52916503 0 0 0 0,0.75 l 2.800781,2.80078 -2.800781,2.80079 a 0.52916503,0.52916503 0 0 0 0,0.74804 0.52916503,0.52916503 0 0 0 0.748046,0 l 3.548829,-3.54883 -3.548829,-3.55078 a 0.52916503,0.52916503 0 0 0 -0.375,-0.15429 z" /></g>
     <g id="path672"><path style="fill:#ffff00" d="m 378.04492,197.43945 v 1.0586 h 13.09961 v -1.0586 z" /><path style="fill:#fff200;stroke-linecap:round" d="m 380.58008,194.41992 -3.54883,3.54883 3.54883,3.54883 a 0.52916503,0.52916503 0 0 0 0.74804,0 0.52916503,0.52916503 0 0 0 0,-0.74805 l -2.80078,-2.80078 2.80078,-2.80078 a 0.52916503,0.52916503 0 0 0 0,-0.74805 0.52916503,0.52916503 0 0 0 -0.74804,0 z" /></g>
 
-    <path sodipodi:type="star" style="fill:none;stroke:#ff1493;stroke-width:2" sodipodi:sides="5" sodipodi:cx="-113.77083" sodipodi:cy="40.216667" sodipodi:r1="23.62953" sodipodi:r2="11.814764" sodipodi:arg1="0.97658262" sodipodi:arg2="1.6049012" d="m -100.54166,59.795835 -13.63203,-7.771274 -14.13,6.824088 3.1784,-15.366287 -10.85651,-11.329665 15.59639,-1.725613 7.42031,-13.826206 6.4607,14.299799 15.442504,2.7846 -11.603454,10.563375 z" transform="matrix(0.41956625,-0.01382267,0.0132423,0.43795437,272.11241,312.88247)" />
-    <path sodipodi:type="star" style="fill:none;stroke:#ff1493;stroke-width:2" sodipodi:sides="5" sodipodi:cx="-113.77083" sodipodi:cy="40.216667" sodipodi:r1="23.62953" sodipodi:r2="11.814764" sodipodi:arg1="0.97658262" sodipodi:arg2="1.6049012" d="m -100.54166,59.795835 -13.63203,-7.771274 -14.13,6.824088 3.1784,-15.366287 -10.85651,-11.329665 15.59639,-1.725613 7.42031,-13.826206 6.4607,14.299799 15.442504,2.7846 -11.603454,10.563375 z" transform="matrix(0.41956625,-0.01382267,0.0132423,0.43795437,219.19574,47.769975)" />
-    <path sodipodi:type="star" style="fill:none;stroke:#ff1493;stroke-width:2" sodipodi:sides="5" sodipodi:cx="-113.77083" sodipodi:cy="40.216667" sodipodi:r1="23.62953" sodipodi:r2="11.814764" sodipodi:arg1="0.97658262" sodipodi:arg2="1.6049012" d="m -100.54166,59.795835 -13.63203,-7.771274 -14.13,6.824088 3.1784,-15.366287 -10.85651,-11.329665 15.59639,-1.725613 7.42031,-13.826206 6.4607,14.299799 15.442504,2.7846 -11.603454,10.563375 z" transform="matrix(0.41956625,-0.01382267,0.0132423,0.43795437,377.94575,153.60331)" />
-    <path sodipodi:type="star" style="fill:none;stroke:#ff1493;stroke-width:2" sodipodi:sides="5" sodipodi:cx="-113.77083" sodipodi:cy="40.216667" sodipodi:r1="23.62953" sodipodi:r2="11.814764" sodipodi:arg1="0.97658262" sodipodi:arg2="1.6049012" d="m -100.54166,59.795835 -13.63203,-7.771274 -14.13,6.824088 3.1784,-15.366287 -10.85651,-11.329665 15.59639,-1.725613 7.42031,-13.826206 6.4607,14.299799 15.442504,2.7846 -11.603454,10.563375 z" transform="matrix(0.41956625,-0.01382267,0.0132423,0.43795437,113.36243,206.51998)" />
+    <path sodipodi:type="star" style="fill:none;stroke:#ffffff;stroke-width:2" sodipodi:sides="5" sodipodi:cx="-113.77083" sodipodi:cy="40.216667" sodipodi:r1="23.62953" sodipodi:r2="11.814764" sodipodi:arg1="0.97658262" sodipodi:arg2="1.6049012" d="m -100.54166,59.795835 -13.63203,-7.771274 -14.13,6.824088 3.1784,-15.366287 -10.85651,-11.329665 15.59639,-1.725613 7.42031,-13.826206 6.4607,14.299799 15.442504,2.7846 -11.603454,10.563375 z" transform="matrix(0.41956625,-0.01382267,0.0132423,0.43795437,272.11241,312.88247)" />
+    <path sodipodi:type="star" style="fill:none;stroke:#ffffff;stroke-width:2" sodipodi:sides="5" sodipodi:cx="-113.77083" sodipodi:cy="40.216667" sodipodi:r1="23.62953" sodipodi:r2="11.814764" sodipodi:arg1="0.97658262" sodipodi:arg2="1.6049012" d="m -100.54166,59.795835 -13.63203,-7.771274 -14.13,6.824088 3.1784,-15.366287 -10.85651,-11.329665 15.59639,-1.725613 7.42031,-13.826206 6.4607,14.299799 15.442504,2.7846 -11.603454,10.563375 z" transform="matrix(0.41956625,-0.01382267,0.0132423,0.43795437,219.19574,47.769975)" />
+    <path sodipodi:type="star" style="fill:none;stroke:#ffffff;stroke-width:2" sodipodi:sides="5" sodipodi:cx="-113.77083" sodipodi:cy="40.216667" sodipodi:r1="23.62953" sodipodi:r2="11.814764" sodipodi:arg1="0.97658262" sodipodi:arg2="1.6049012" d="m -100.54166,59.795835 -13.63203,-7.771274 -14.13,6.824088 3.1784,-15.366287 -10.85651,-11.329665 15.59639,-1.725613 7.42031,-13.826206 6.4607,14.299799 15.442504,2.7846 -11.603454,10.563375 z" transform="matrix(0.41956625,-0.01382267,0.0132423,0.43795437,377.94575,153.60331)" />
+    <path sodipodi:type="star" style="fill:none;stroke:#ffffff;stroke-width:2" sodipodi:sides="5" sodipodi:cx="-113.77083" sodipodi:cy="40.216667" sodipodi:r1="23.62953" sodipodi:r2="11.814764" sodipodi:arg1="0.97658262" sodipodi:arg2="1.6049012" d="m -100.54166,59.795835 -13.63203,-7.771274 -14.13,6.824088 3.1784,-15.366287 -10.85651,-11.329665 15.59639,-1.725613 7.42031,-13.826206 6.4607,14.299799 15.442504,2.7846 -11.603454,10.563375 z" transform="matrix(0.41956625,-0.01382267,0.0132423,0.43795437,113.36243,206.51998)" />
 
     <!-- شبكة الذراع السفلي -->
     <g transform="matrix(0,0.99667655,-0.99335429,0,237.86032,238.3887)">
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 26.4583,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 52.9167,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 79.375,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 105.833,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 132.292,0 V 79.375" />
-      <path style="fill:#ff1493;stroke:#ff1493;stroke-width:0.529167" d="M 0,26.4583 H 158.75" />
-      <path style="fill:#ff1493;stroke:#ff1493;stroke-width:0.529167" d="M 0,52.9167 H 158.75" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 26.4583,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 52.9167,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 79.375,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 105.833,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 132.292,0 V 79.375" />
+      <path style="fill:#ffffff;stroke:#ffffff;stroke-width:0.529167" d="M 0,26.4583 H 158.75" />
+      <path style="fill:#ffffff;stroke:#ffffff;stroke-width:0.529167" d="M 0,52.9167 H 158.75" />
       <path style="fill:none;stroke:#ffffff;stroke-width:1" d="M 0,0 H 158.75" />
       <path style="fill:none;stroke:#ffffff;stroke-width:1" d="M 0,79.375 H 158.75" />
     </g>
 
     <!-- شبكة الذراع العلوي -->
     <g transform="rotate(180 198.4375 198.4375) matrix(0,0.99667655,-0.99335429,0,237.86032,238.3887)">
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 26.4583,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 52.9167,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 79.375,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 105.833,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 132.292,0 V 79.375" />
-      <path style="fill:#ff1493;stroke:#ff1493;stroke-width:0.529167" d="M 0,26.4583 H 158.75" />
-      <path style="fill:#ff1493;stroke:#ff1493;stroke-width:0.529167" d="M 0,52.9167 H 158.75" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 26.4583,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 52.9167,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 79.375,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 105.833,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 132.292,0 V 79.375" />
+      <path style="fill:#ffffff;stroke:#ffffff;stroke-width:0.529167" d="M 0,26.4583 H 158.75" />
+      <path style="fill:#ffffff;stroke:#ffffff;stroke-width:0.529167" d="M 0,52.9167 H 158.75" />
       <path style="fill:none;stroke:#ffffff;stroke-width:1" d="M 0,0 H 158.75" />
       <path style="fill:none;stroke:#ffffff;stroke-width:1" d="M 0,79.375 H 158.75" />
     </g>
 
     <!-- شبكة الذراع الأيمن -->
     <g transform="rotate(90 198.4375 198.4375) matrix(0,0.99667655,-0.99335429,0,237.86032,238.3887)">
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 26.4583,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 52.9167,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 79.375,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 105.833,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 132.292,0 V 79.375" />
-      <path style="fill:#ff1493;stroke:#ff1493;stroke-width:0.529167" d="M 0,26.4583 H 158.75" />
-      <path style="fill:#ff1493;stroke:#ff1493;stroke-width:0.529167" d="M 0,52.9167 H 158.75" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 26.4583,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 52.9167,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 79.375,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 105.833,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 132.292,0 V 79.375" />
+      <path style="fill:#ffffff;stroke:#ffffff;stroke-width:0.529167" d="M 0,26.4583 H 158.75" />
+      <path style="fill:#ffffff;stroke:#ffffff;stroke-width:0.529167" d="M 0,52.9167 H 158.75" />
       <path style="fill:none;stroke:#ffffff;stroke-width:1" d="M 0,0 H 158.75" />
       <path style="fill:none;stroke:#ffffff;stroke-width:1" d="M 0,79.375 H 158.75" />
     </g>
 
     <!-- شبكة الذراع الأيسر -->
     <g transform="rotate(270 198.4375 198.4375) matrix(0,0.99667655,-0.99335429,0,237.86032,238.3887)">
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 26.4583,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 52.9167,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 79.375,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 105.833,0 V 79.375" />
-      <path style="fill:none;stroke:#ff1493;stroke-width:0.529167" d="M 132.292,0 V 79.375" />
-      <path style="fill:#ff1493;stroke:#ff1493;stroke-width:0.529167" d="M 0,26.4583 H 158.75" />
-      <path style="fill:#ff1493;stroke:#ff1493;stroke-width:0.529167" d="M 0,52.9167 H 158.75" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 26.4583,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 52.9167,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 79.375,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 105.833,0 V 79.375" />
+      <path style="fill:none;stroke:#ffffff;stroke-width:0.529167" d="M 132.292,0 V 79.375" />
+      <path style="fill:#ffffff;stroke:#ffffff;stroke-width:0.529167" d="M 0,26.4583 H 158.75" />
+      <path style="fill:#ffffff;stroke:#ffffff;stroke-width:0.529167" d="M 0,52.9167 H 158.75" />
       <path style="fill:none;stroke:#ffffff;stroke-width:1" d="M 0,0 H 158.75" />
       <path style="fill:none;stroke:#ffffff;stroke-width:1" d="M 0,79.375 H 158.75" />
     </g>

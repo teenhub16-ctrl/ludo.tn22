@@ -1,4 +1,5 @@
 import LZString from 'lz-string';
+import { isOnlineMode } from '../../online/onlineMode'; // ONLINE-PATCH
 import type { TStoredStateSchema } from './schema';
 import { SAVE_GAME_KEY } from './constants';
 
@@ -26,6 +27,7 @@ export const retrieveSaveFromStorage = (): unknown => {
 };
 
 export const deleteSaveFromStorage = (): void => {
+if (isOnlineMode()) return; // ONLINE-PATCH
   try {
     localStorage.removeItem(SAVE_GAME_KEY);
   } catch (e) {
