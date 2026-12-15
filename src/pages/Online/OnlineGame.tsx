@@ -3,6 +3,7 @@ import { useDispatch, useSelector, useStore } from 'react-redux';
 import type { AppDispatch, RootState } from '../../state/store';
 import Board from '../Play/components/Board/Board';
 import GameFinishedScreen from '../Play/components/GameFinishedScreen/GameFinishedScreen';
+import FullscreenButton from '../../online/FullscreenButton';
 import styles from '../Play/components/Game/Game.module.css';
 import bg from '../../assets/bg.jpg';
 import { HUB_URL } from '../../siteConfig';
@@ -416,6 +417,11 @@ export default function OnlineGame({ view, offset, bus, onRoll, onMove, chatLog,
             position: 'fixed',
             left: 0,
             top: 0,
+            right: 0,
+            bottom: 0,
+            // تملأ المساحة المرئية فقط (بدون الجزء الذي يغطيه شريط المتصفح)
+            width: 'auto',
+            height: 'auto',
             zIndex: 40,
             '--board-tile-size': `${boardTileSize}px`,
             backgroundImage: `url(${bg})`,
@@ -437,6 +443,7 @@ export default function OnlineGame({ view, offset, bus, onRoll, onMove, chatLog,
         >
           &times;
         </button>
+        <FullscreenButton />
         <ResignControl bet={view.room.bet} gender={myGender} visible={iAmIn && !isGameEnded} onResign={onResign} />
         {isGameEnded && <GameFinishedScreen playerFinishOrder={playerFinishOrder} />}
         {/debug=1/.test(window.location.search) && <DebugBox />}

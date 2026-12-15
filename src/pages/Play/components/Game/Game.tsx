@@ -11,6 +11,7 @@ import { playerCountToWord } from '../../../../game/players/logic';
 import bg from '../../../../assets/bg.jpg';
 import { addToGameInactiveTime, setGameStartTime } from '../../../../state/slices/sessionSlice';
 import styles from './Game.module.css';
+import FullscreenButton from '../../../../online/FullscreenButton';
 import { retrieveState } from '../../../../game/storage/retrieveState';
 import { saveExists } from '../../../../game/storage/storage';
 import { useExecuteBotMove } from '../../../../hooks/useExecuteBotMove';
@@ -129,10 +130,13 @@ export default function Game({ initData }: Props) {
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'center center',
+          // ارتفاع المساحة المرئية فقط (المتصفحات القديمة التي لا تعرفه تبقى على الارتفاع السابق)
+          height: '100dvh',
         } as React.CSSProperties
       }
     >
       <Board />
+      <FullscreenButton />
       <button
         type="button"
         aria-label="Exit button"

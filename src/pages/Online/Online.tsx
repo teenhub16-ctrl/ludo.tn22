@@ -318,7 +318,7 @@ function WaitingRoom({
       if (!first) busRef.current.queue.push(e);
       if (e.t === 'roll' && e.c && typeof e.d === 'number') setLastRoll({ c: e.c, d: e.d });
       if (first) return;
-      if (e.t === 'withdraw' && e.c) {
+      if (e.t === 'withdraw' && e.c && !g.events.some((x) => x.t === 'end' && x.n > gameSeenRef.current)) {
         const who = r.players.find((p) => p.colour === e.c);
         const resign = e.why === 'resign';
         const wg = who?.g;
@@ -786,6 +786,7 @@ function RoomCard({
 // ==========================================================================
 export default function Online() {
   const [lobby, setLobby] = useState<TLobby | null>(null);
+  const lobbyRef = useRef<TLobby | null>(null);
   const [loadError, setLoadError] = useState('');
   const [slow, setSlow] = useState(false);
   const [seats, setSeats] = useState(2);
@@ -825,6 +826,7 @@ export default function Online() {
     failsRef.current = 0;
     setSlow(false);
     setLoadError('');
+    lobbyRef.current = r;
     setLobby(r);
     return true;
   }, []);
@@ -846,11 +848,23 @@ export default function Online() {
     }
     failsRef.current = 0;
     setSlow(false);
-    setLobby((prev) => {
-      if (!prev) return prev;
-      const mine = prev.waiting.map((w) => w.room_id);
-      return { ...prev, now: r.now, rooms: r.rooms.map((x) => ({ ...x, inside: mine.indexOf(x.id) >= 0 })) };
+    // الطلب الخفيف لا يحمل أسماء المنتظرين: نحتفظ بما وصلنا سابقاً، وإن تغيّر لاعبو غرفة نطلب التحديث الكامل فوراً
+    const prev = lobbyRef.current;
+    if (!prev) return true;
+    let needNames = false;
+    const mine = prev.waiting.map((w) => w.room_id);
+    const old = new Map(prev.rooms.map((x) => [x.id, x]));
+    const rooms = r.rooms.map((x) => {
+      const o = old.get(x.id);
+      const known = o && o.players ? o.players : undefined;
+      const same = !!known && known.length === x.count && x.taken.every((c) => known.some((p) => p.colour === c));
+      if (!same && x.count > 0) needNames = true;
+      return { ...x, players: same ? known : undefined, inside: mine.indexOf(x.id) >= 0 };
     });
+    const next = { ...prev, now: r.now, rooms };
+    lobbyRef.current = next;
+    setLobby(next);
+    if (needNames) void refreshLobby();
     return true;
   }, [refreshLobby]);
 
@@ -875,7 +889,7 @@ export default function Online() {
       void refreshLobby();
       return;
     }
-    notify('success', 'تم الدخول', `خُصم ${fmt(bet)} نقطة من رصيدك وتعود إليك إن انسحبت قبل البدء.`, 7000);
+    if (!r.started) notify('success', 'تم الدخول', `خُصم ${fmt(bet)} نقطة من رصيدك وتعود إليك إن انسحبت قبل البدء.`, 7000);
     void refreshLobby();
     setRoomId(r.room_id);
   };
@@ -1001,7 +1015,7 @@ export default function Online() {
     clearInvite();
     setInviteCode(null);
     setInviteInfo(null);
-    notify('success', 'تم الدخول', 'خُصم الرهان من رصيدك ويعود إليك إن انسحبت قبل البدء.', 7000);
+    if (!r.started) notify('success', 'تم الدخول', 'خُصم الرهان من رصيدك ويعود إليك إن انسحبت قبل البدء.', 7000);
     void refreshLobby();
     setRoomId(r.room_id);
   };
