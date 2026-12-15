@@ -318,7 +318,10 @@ function WaitingRoom({
       if (!first) busRef.current.queue.push(e);
       if (e.t === 'roll' && e.c && typeof e.d === 'number') setLastRoll({ c: e.c, d: e.d });
       if (first) return;
-      if (e.t === 'withdraw' && e.c && !g.events.some((x) => x.t === 'end' && x.n > gameSeenRef.current)) {
+      if (e.t === 'withdraw' && e.c) {
+        // إن أنهى الانسحاب المباراة فلا نكتب «تستمر المباراة»
+        const ends = g.events.some((x) => x.t === 'end' && x.n > gameSeenRef.current);
+        const goOn = ends ? '' : ' تستمر المباراة.';
         const who = r.players.find((p) => p.colour === e.c);
         const resign = e.why === 'resign';
         const wg = who?.g;
@@ -330,8 +333,8 @@ function WaitingRoom({
               ? gw(wg, 'انسحبتَ من المباراة وحُذفت قطعك.', 'انسحبتِ من المباراة وحُذفت قطعك.')
               : gw(wg, 'نفد وقتك فاعتُبرتَ منسحباً وحُذفت قطعك.', 'نفد وقتك فاعتُبرتِ منسحبة وحُذفت قطعك.')
             : resign
-              ? `${gw(wg, 'انسحب', 'انسحبت')} ${nm} من المباراة، وحُذفت ${gw(wg, 'قطعه', 'قطعها')}. تستمر المباراة.`
-              : `${gw(wg, 'انسحب', 'انسحبت')} ${nm} لنفاد ${gw(wg, 'وقته', 'وقتها')}، وحُذفت ${gw(wg, 'قطعه', 'قطعها')}. تستمر المباراة.`;
+              ? `${gw(wg, 'انسحب', 'انسحبت')} ${nm} من المباراة، وحُذفت ${gw(wg, 'قطعه', 'قطعها')}.${goOn}`
+              : `${gw(wg, 'انسحب', 'انسحبت')} ${nm} لنفاد ${gw(wg, 'وقته', 'وقتها')}، وحُذفت ${gw(wg, 'قطعه', 'قطعها')}.${goOn}`;
         notifyRef.current('warn', title, text, 9000);
       }
     });

@@ -49,8 +49,8 @@ export default function FullscreenButton() {
       style={{
         position: 'absolute',
         top: 0,
-        right: 'calc(var(--board-tile-size) * 0.6 + 3px)',
-        height: 'calc(var(--board-tile-size) * 0.6)',
+        right: 'calc(var(--board-tile-size) * 0.6 + 3cm)',
+        height: 'calc(var(--board-tile-size) * 0.85)',
         aspectRatio: '1 / 1',
         padding: 0,
         border: 'none',
